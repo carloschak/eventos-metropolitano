@@ -2,8 +2,13 @@
 Recoge los próximos eventos del Estadio Riyadh Air Metropolitano (Madrid)
 y los guarda en eventos.json, sin duplicados.
 
-Fuente: esmadrid.com (web oficial de turismo de Madrid), que incluye los
-partidos del Atlético en casa y los conciertos del estadio.
+Fuentes:
+  - esmadrid.com (web oficial de turismo de Madrid): partidos, conciertos y otros eventos.
+  - ESPN (su API pública de calendarios): partidos del Atlético en casa, con la hora
+    oficial en cuanto se confirma.
+  - livenation.es (promotora de los conciertos del estadio): conciertos, con cada día
+    por separado y su hora.
+Si una fuente falla, se usan las demás.
 
 Uso:
     python3 recoger_eventos.py
@@ -17,6 +22,7 @@ import time
 import unicodedata
 from datetime import date, datetime, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import requests
 from bs4 import BeautifulSoup
@@ -32,6 +38,26 @@ ARCHIVO_CALENDARIO = CARPETA / "eventos.ics"
 ESMADRID = "https://www.esmadrid.com"
 ESMADRID_BUSQUEDA = ESMADRID + "/agenda/busqueda?text=metropolitano&page={pagina}"
 MAX_PAGINAS = 10  # límite de seguridad para no recorrer páginas sin fin
+
+# ESPN: calendario del Atlético (equipo 1068) en cada competición
+ESPN_CALENDARIO = "https://site.api.espn.com/apis/site/v2/sports/soccer/{liga}/teams/1068/schedule?fixture=true"
+ESPN_COMPETICIONES = {
+    "esp.1": "LaLiga",
+    "uefa.champions": "UEFA Champions League",
+    "uefa.europa": "UEFA Europa League",
+    "uefa.europa.conf": "UEFA Conference League",
+    "esp.copa_del_rey": "Copa del Rey",
+    "esp.super_cup": "Supercopa de España",
+}
+
+# Live Nation: página del estadio con todos sus conciertos
+LIVENATION = "https://www.livenation.es"
+LIVENATION_ESTADIO = LIVENATION + "/riyadh-air-metropolitano-tickets-vdp1067490"
+
+# Fuentes cuya hora es la oficial: si dan una hora, manda sobre la de las demás
+FUENTES_HORA_OFICIAL = {"espn.com", "livenation.es"}
+
+MADRID = ZoneInfo("Europe/Madrid")
 
 # Palabra que debe aparecer en el lugar del evento para aceptarlo
 LUGAR_CLAVE = "metropolitano"
@@ -181,33 +207,168 @@ def recoger_esmadrid():
 
 
 # ---------------------------------------------------------------------------
+# Fuente 2: ESPN (partidos del Atlético, con la hora oficial)
+# ---------------------------------------------------------------------------
+
+def leer_partido_espn(ev, competicion):
+    """Convierte un partido del calendario de ESPN; None si no es en el Metropolitano."""
+    partido = ev["competitions"][0]
+    estadio = (partido.get("venue") or {}).get("fullName", "")
+    if LUGAR_CLAVE not in normalizar(estadio):
+        return None
+    estado = ((partido.get("status") or {}).get("type") or {}).get("name", "")
+    if estado in ("STATUS_POSTPONED", "STATUS_CANCELED"):
+        return None  # aplazado o suspendido: sin fecha válida
+
+    # ESPN da la hora en UTC. Mientras LaLiga no la fija, pone una hora de relleno
+    # y marca timeValid = false: en ese caso solo nos fiamos del día.
+    inicio = datetime.fromisoformat(ev["date"].replace("Z", "+00:00")).astimezone(MADRID)
+    hora = inicio.strftime("%H:%M") if ev.get("timeValid") else None
+
+    rival = next((c["team"]["displayName"] for c in partido["competitors"]
+                  if c.get("homeAway") == "away"), "")
+    url = next((l["href"] for l in ev.get("links", []) if l.get("href")), None)
+    return {
+        "fecha": inicio.date().isoformat(),
+        "fecha_fin": None,
+        "hora": hora,
+        "tipo": "partido",
+        "titulo": f"Atlético de Madrid - {rival} ({competicion})",
+        "lugar": "Estadio Riyadh Air Metropolitano",
+        "url": url,
+        "fuente": "espn.com",
+    }
+
+
+def recoger_espn():
+    print("ESPN: buscando partidos del Atlético en casa…")
+    eventos = []
+    for liga, competicion in ESPN_COMPETICIONES.items():
+        try:
+            datos = json.loads(descargar(ESPN_CALENDARIO.format(liga=liga)))
+        except (requests.RequestException, ValueError) as e:
+            print(f"  Aviso: no se pudo leer el calendario de {competicion} ({e}).")
+            continue
+        for ev in datos.get("events", []):
+            try:
+                partido = leer_partido_espn(ev, competicion)
+            except (KeyError, IndexError, ValueError) as e:
+                print(f"  Aviso: partido de ESPN con un formato inesperado ({e}).")
+                continue
+            if partido:
+                eventos.append(partido)
+    print(f"  {len(eventos)} partidos en el Metropolitano.")
+    return eventos
+
+
+# ---------------------------------------------------------------------------
+# Fuente 3: livenation.es (conciertos, cada día por separado)
+# ---------------------------------------------------------------------------
+
+def hora_12_a_24(texto):
+    """'Friday: 8:45 PM' -> '20:45'; None si no hay hora."""
+    m = re.search(r"(\d{1,2}):(\d{2})\s*([AP]M)?", texto or "", re.I)
+    if not m:
+        return None
+    h = int(m.group(1)) % 12 if m.group(3) else int(m.group(1))
+    if m.group(3) and m.group(3).upper() == "PM":
+        h += 12
+    return f"{h:02d}:{m.group(2)}"
+
+
+def recoger_livenation():
+    print("livenation.es: buscando conciertos…")
+    try:
+        sopa = BeautifulSoup(descargar(LIVENATION_ESTADIO), "html.parser")
+    except requests.RequestException as e:
+        print(f"  Aviso: no se pudo leer la página del estadio ({e}).")
+        return []
+    eventos = []
+    for li in sopa.select('li[data-testid="aedp-event"]'):
+        fecha = li.find("time")
+        titulo = li.select_one('[data-testid="aedp-event-information-block-venuedetails"]')
+        if not (fecha and fecha.get("datetime") and titulo):
+            continue
+        # Solo el artista: "ESTOPA: GIRA LA MKT" -> "Estopa", "KAROL G - VIAJANDO…" -> "Karol G"
+        titulo = re.split(r"\s*(?::| - )\s*", titulo.get_text(" ", strip=True))[0]
+        if titulo.isupper():
+            titulo = titulo.title()
+        horario = li.select_one('[data-testid="aedp-event-information-block-times"]')
+        enlace = li.find("a", href=True)
+        eventos.append({
+            "fecha": fecha["datetime"][:10],
+            "fecha_fin": None,
+            "hora": hora_12_a_24(horario.get_text() if horario else ""),
+            "tipo": "concierto",
+            "titulo": titulo,
+            "lugar": "Estadio Riyadh Air Metropolitano",
+            "url": LIVENATION + enlace["href"] if enlace and enlace["href"].startswith("/") else None,
+            "fuente": "livenation.es",
+        })
+    print(f"  {len(eventos)} conciertos.")
+    return eventos
+
+
+# ---------------------------------------------------------------------------
 # Unir, quitar duplicados y guardar
 # ---------------------------------------------------------------------------
 
 def clave(ev):
-    """Dos eventos son el mismo si coinciden tipo, fecha y título normalizado.
-    Para partidos basta con la fecha: no hay dos partidos el mismo día en el
-    mismo estadio, aunque el título cambie ligeramente de un día a otro."""
-    if ev["tipo"] == "partido":
-        return ("partido", ev["fecha"])
+    """Dos eventos son el mismo si coinciden tipo y fecha.
+    En el estadio no caben dos partidos ni dos conciertos el mismo día, y cada web
+    titula el mismo evento a su manera ("Karol G" / "KAROL G - VIAJANDO POR EL MUNDO…"),
+    así que el título no se usa salvo para los eventos de tipo 'otro'."""
+    if ev["tipo"] in ("partido", "concierto"):
+        return (ev["tipo"], ev["fecha"])
     return (ev["tipo"], ev["fecha"], normalizar(ev["titulo"]))
+
+
+def _fuentes(ev):
+    return set((ev.get("fuente") or "").split(" + ")) - {""}
 
 
 def combinar(listas):
     """Junta varias listas de eventos; si uno se repite, completa los huecos
-    (p. ej. la hora) con los datos del otro."""
+    (p. ej. la hora) con los datos del otro. La hora de una fuente oficial
+    (FUENTES_HORA_OFICIAL) sustituye a la de las demás."""
     resultado = {}
     for lista in listas:
         for ev in lista:
             k = clave(ev)
             if k not in resultado:
-                resultado[k] = ev
-            else:
-                existente = resultado[k]
-                for campo, valor in ev.items():
-                    if existente.get(campo) is None and valor is not None:
-                        existente[campo] = valor
-    return list(resultado.values())
+                resultado[k] = dict(ev)
+                continue
+            existente = resultado[k]
+            for campo, valor in ev.items():
+                if campo == "fuente":
+                    continue
+                if existente.get(campo) is None and valor is not None:
+                    existente[campo] = valor
+            hora_oficial = _fuentes(ev) & FUENTES_HORA_OFICIAL
+            if ev.get("hora") and hora_oficial and not (_fuentes(existente) & FUENTES_HORA_OFICIAL):
+                existente["hora"] = ev["hora"]
+            nuevas = sorted(_fuentes(ev) - _fuentes(existente))
+            if nuevas:
+                existente["fuente"] = " + ".join([existente["fuente"], *nuevas])
+    return separar_dias(list(resultado.values()))
+
+
+def separar_dias(eventos):
+    """esmadrid da los conciertos de varios días como un rango (p. ej. 30 jul – 2 ago),
+    pero no todos los días del rango tienen por qué tener concierto. Si otra fuente da
+    días sueltos dentro del rango, el rango se queda solo en su primer día y los días
+    sueltos toman su título y enlace (es la misma gira)."""
+    for ev in eventos:
+        if not ev.get("fecha_fin"):
+            continue
+        dentro = [o for o in eventos if o is not ev and o["tipo"] == ev["tipo"]
+                  and not o.get("fecha_fin") and ev["fecha"] < o["fecha"] <= ev["fecha_fin"]]
+        if dentro:
+            ev["fecha_fin"] = None
+            for o in dentro:
+                o["titulo"], o["url"] = ev["titulo"], ev["url"] or o["url"]
+                o["hora"] = o["hora"] or ev["hora"]
+    return eventos
 
 
 # ---------------------------------------------------------------------------
@@ -407,9 +568,9 @@ def main():
     if ARCHIVO_SALIDA.exists():
         anteriores = json.loads(ARCHIVO_SALIDA.read_text(encoding="utf-8")).get("eventos", [])
 
-    recientes = combinar([recoger_esmadrid()])
+    recientes = combinar([recoger_esmadrid(), recoger_espn(), recoger_livenation()])
     if not recientes:
-        # esmadrid no ha respondido: no tocamos los archivos y avisamos con un error
+        # Ninguna web ha respondido: no tocamos los archivos y avisamos con un error
         print("\nERROR: no se ha podido recoger ningún evento. Se conservan los datos anteriores.")
         sys.exit(1)
 

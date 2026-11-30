@@ -1,15 +1,17 @@
 # Robot que actualiza los eventos y publica la web.
-# Se ejecuta: cada día a las 10:00 (hora de Madrid), cuando se sube un cambio,
-# o a mano desde la pestaña "Actions".
+# Se ejecuta: cada 3 horas, cuando se sube un cambio, o a mano desde la pestaña "Actions".
+# Los avisos al móvil solo se envían en la ejecución de las 10:00 (hora de Madrid)
+# y al lanzarlo a mano.
 name: Actualizar eventos y publicar web
 
 on:
   # GitHub usa hora UTC y no cambia al horario de verano. Las 10:00 de Madrid son
   # las 09:00 UTC en invierno y las 08:00 UTC en verano: se programan las dos y el
-  # paso "hora" deja seguir solo la que corresponde.
+  # paso "comprobar" decide cuál de ellas envía los avisos (la otra solo actualiza).
   schedule:
-    - cron: "0 8 * * *"    # 10:00 en Madrid en verano
-    - cron: "0 9 * * *"    # 10:00 en Madrid en invierno
+    - cron: "0 8 * * *"      # 10:00 en Madrid en verano (con avisos)
+    - cron: "0 9 * * *"      # 10:00 en Madrid en invierno (con avisos)
+    - cron: "30 */3 * * *"   # cada 3 horas, solo actualizar (00:30, 03:30… UTC)
   push:
     branches: [main]
   workflow_dispatch:       # permite lanzarlo a mano con un botón
@@ -29,28 +31,27 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # Decide si esta ejecución programada es la de las 10:00 en Madrid
+  # Decide si en esta ejecución se envían los avisos al móvil
   hora:
     runs-on: ubuntu-latest
     outputs:
-      seguir: ${{ steps.comprobar.outputs.seguir }}
+      avisar: ${{ steps.comprobar.outputs.avisar }}
     steps:
       - id: comprobar
         run: |
           desfase=$(TZ=Europe/Madrid date +%z)   # +0100 en invierno, +0200 en verano
           programa="${{ github.event.schedule }}"
-          if [ "${{ github.event_name }}" != "schedule" ] \
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] \
              || { [ "$programa" = "0 9 * * *" ] && [ "$desfase" = "+0100" ]; } \
              || { [ "$programa" = "0 8 * * *" ] && [ "$desfase" = "+0200" ]; }; then
-            echo "seguir=si" >> "$GITHUB_OUTPUT"
+            echo "avisar=si" >> "$GITHUB_OUTPUT"
           else
-            echo "No es la ejecución de las 10:00 en Madrid (desfase $desfase); se salta."
-            echo "seguir=no" >> "$GITHUB_OUTPUT"
+            echo "Solo se actualizan los eventos; los avisos van en la ejecución de las 10:00."
+            echo "avisar=no" >> "$GITHUB_OUTPUT"
           fi
 
   actualizar:
     needs: hora
-    if: needs.hora.outputs.seguir == 'si'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -110,10 +111,10 @@ jobs:
       # Va al final: si falla el envío, la web ya está publicada igualmente.
       # Se envía aunque falle la publicación de la web (GitHub Pages falla a veces),
       # siempre que se hayan podido recoger los eventos.
-      # Solo en la ejecución diaria o a mano: al subir cambios de código no se avisa
-      # (si no, el recordatorio de "mañana" se repetiría con cada cambio).
+      # Solo una vez al día (10:00) o a mano: si no, el recordatorio de "mañana"
+      # se repetiría en cada actualización.
       - name: Enviar avisos
-        if: ${{ !cancelled() && steps.recoger.outcome == 'success' && github.event_name != 'push' }}
+        if: ${{ !cancelled() && steps.recoger.outcome == 'success' && needs.hora.outputs.avisar == 'si' }}
         env:
           PUSH_API: ${{ vars.PUSH_API }}
           PUSH_ADMIN_TOKEN: ${{ secrets.PUSH_ADMIN_TOKEN }}
