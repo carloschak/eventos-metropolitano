@@ -4,7 +4,7 @@
   - Recibe los avisos push y los muestra como notificación.
   Si cambias la lista de archivos de abajo, sube el número de VERSION.
 */
-const VERSION = "v4";
+const VERSION = "v5";
 const CACHE = "metropolitano-" + VERSION;
 const ARCHIVOS = [
   "./", "index.html", "eventos.json", "manifest.json", "favicon.svg", "favicon.ico", "apple-touch-icon.png",
