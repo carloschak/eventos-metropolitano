@@ -26,47 +26,47 @@ END:VTIMEZONE
 BEGIN:VEVENT
 UID:8c715b08c6006d80afe74ea267aa32ae@eventos-metropolitano
 DTSTAMP:20261130T000000Z
-DTSTART;VALUE=DATE:20261206
-DTEND;VALUE=DATE:20261207
+DTSTART;TZID=Europe/Madrid:20261206T210000
+DTEND;TZID=Europe/Madrid:20261206T230000
 SUMMARY:Atlético de Madrid - Real Betis (LALIGA EA SPORTS)
 LOCATION:Estadio Riyadh Air Metropolitano
-DESCRIPTION:Hora por confirmar\nAfluencia estimada: Mucha gente (Rival con
-  mucha afición). Franja complicada: cuando se confirme la hora.
+DESCRIPTION:Hora: 21:00 h\nAfluencia estimada: Mucha gente (Rival con much
+ a afición). Zona complicada aprox. de 18:30 a 23:45.
 CATEGORIES:Partido
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Mañana en el Metropolitano: Atlético de Madrid - Real Betis 
  (LALIGA EA SPORTS)
-TRIGGER:-PT840M
+TRIGGER:-PT1440M
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Hoy en el Metropolitano: Atlético de Madrid - Real Betis (LAL
  IGA EA SPORTS)
-TRIGGER:PT600M
+TRIGGER:-PT180M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e16dccccadbe3127c00446c4ca7276d0@eventos-metropolitano
 DTSTAMP:20261130T000000Z
-DTSTART;VALUE=DATE:20261213
-DTEND;VALUE=DATE:20261214
+DTSTART;TZID=Europe/Madrid:20261213T140000
+DTEND;TZID=Europe/Madrid:20261213T160000
 SUMMARY:Atlético de Madrid - Valencia CF (LALIGA EA SPORTS)
 LOCATION:Estadio Riyadh Air Metropolitano
-DESCRIPTION:Hora por confirmar\nAfluencia estimada: Mucha gente (Rival con
-  mucha afición). Franja complicada: cuando se confirme la hora.
+DESCRIPTION:Hora: 14:00 h\nAfluencia estimada: Mucha gente (Rival con much
+ a afición). Zona complicada aprox. de 11:30 a 16:45.
 CATEGORIES:Partido
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Mañana en el Metropolitano: Atlético de Madrid - Valencia CF
   (LALIGA EA SPORTS)
-TRIGGER:-PT840M
+TRIGGER:-PT1440M
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Hoy en el Metropolitano: Atlético de Madrid - Valencia CF (LA
  LIGA EA SPORTS)
-TRIGGER:PT600M
+TRIGGER:-PT180M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -209,6 +209,28 @@ TRIGGER:PT600M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:6c4b9e36341a000b41827b879b21983d@eventos-metropolitano
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+SUMMARY:Atlético de Madrid - Getafe (LaLiga)
+LOCATION:Estadio Riyadh Air Metropolitano
+DESCRIPTION:Hora por confirmar\nAfluencia estimada: Afluencia normal (Part
+ ido de liga habitual). Franja complicada: cuando se confirme la hora.
+CATEGORIES:Partido
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Mañana en el Metropolitano: Atlético de Madrid - Getafe (LaL
+ iga)
+TRIGGER:-PT840M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoy en el Metropolitano: Atlético de Madrid - Getafe (LaLiga)
+TRIGGER:PT600M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:56440deb20d313774ab389ba26e97b63@eventos-metropolitano
 DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270411
@@ -345,10 +367,10 @@ TRIGGER:PT600M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:934a01753e71719e5c90ac16b2ef783f@eventos-metropolitano
+UID:b0e98a06ff007633d76d6cca219e08c0@eventos-metropolitano
 DTSTAMP:20261130T000000Z
-DTSTART;VALUE=DATE:20270624
-DTEND;VALUE=DATE:20270628
+DTSTART;TZID=Europe/Madrid:20270624T200000
+DTEND;TZID=Europe/Madrid:20270624T230000
 SUMMARY:Karol G
 LOCATION:Estadio Riyadh Air Metropolitano
 DESCRIPTION:Hora: 20:00 h\nAfluencia estimada: Lleno total (Concierto: est
@@ -358,41 +380,129 @@ CATEGORIES:Concierto
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Mañana en el Metropolitano: Karol G
-TRIGGER:-PT840M
+TRIGGER:-PT1440M
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Hoy en el Metropolitano: Karol G
-TRIGGER:PT600M
+TRIGGER:-PT180M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:fde367adf6beb251db7b46a66b945f62@eventos-metropolitano
+UID:0361cdc0fd4e6223dd492c23dc75ba4d@eventos-metropolitano
 DTSTAMP:20261130T000000Z
-DTSTART;VALUE=DATE:20270709
-DTEND;VALUE=DATE:20270710
+DTSTART;TZID=Europe/Madrid:20270625T200000
+DTEND;TZID=Europe/Madrid:20270625T230000
+SUMMARY:Karol G
+LOCATION:Estadio Riyadh Air Metropolitano
+DESCRIPTION:Hora: 20:00 h\nAfluencia estimada: Lleno total (Concierto: est
+ adio lleno y colas desde la tarde). Zona complicada aprox. de 16:00 a 00:0
+ 0.
+CATEGORIES:Concierto
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Mañana en el Metropolitano: Karol G
+TRIGGER:-PT1440M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoy en el Metropolitano: Karol G
+TRIGGER:-PT180M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:57f043bd48324591c0d10df87463d0d6@eventos-metropolitano
+DTSTAMP:20261130T000000Z
+DTSTART;TZID=Europe/Madrid:20270626T200000
+DTEND;TZID=Europe/Madrid:20270626T230000
+SUMMARY:Karol G
+LOCATION:Estadio Riyadh Air Metropolitano
+DESCRIPTION:Hora: 20:00 h\nAfluencia estimada: Lleno total (Concierto: est
+ adio lleno y colas desde la tarde). Zona complicada aprox. de 16:00 a 00:0
+ 0.
+CATEGORIES:Concierto
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Mañana en el Metropolitano: Karol G
+TRIGGER:-PT1440M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoy en el Metropolitano: Karol G
+TRIGGER:-PT180M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:b40a4372de180c80f048899c368c055d@eventos-metropolitano
+DTSTAMP:20261130T000000Z
+DTSTART;TZID=Europe/Madrid:20270627T200000
+DTEND;TZID=Europe/Madrid:20270627T230000
+SUMMARY:Karol G
+LOCATION:Estadio Riyadh Air Metropolitano
+DESCRIPTION:Hora: 20:00 h\nAfluencia estimada: Lleno total (Concierto: est
+ adio lleno y colas desde la tarde). Zona complicada aprox. de 16:00 a 00:0
+ 0.
+CATEGORIES:Concierto
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Mañana en el Metropolitano: Karol G
+TRIGGER:-PT1440M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoy en el Metropolitano: Karol G
+TRIGGER:-PT180M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:efe873a4e5337a60d09c9e383745cd4e@eventos-metropolitano
+DTSTAMP:20261130T000000Z
+DTSTART;TZID=Europe/Madrid:20270708T203000
+DTEND;TZID=Europe/Madrid:20270708T233000
 SUMMARY:Estopa
 LOCATION:Estadio Riyadh Air Metropolitano
-DESCRIPTION:Hora por confirmar\nAfluencia estimada: Lleno total (Concierto
- : estadio lleno y colas desde la tarde). Franja complicada: cuando se conf
- irme la hora.
+DESCRIPTION:Hora: 20:30 h\nAfluencia estimada: Lleno total (Concierto: est
+ adio lleno y colas desde la tarde). Zona complicada aprox. de 16:30 a 00:3
+ 0.
 CATEGORIES:Concierto
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Mañana en el Metropolitano: Estopa
-TRIGGER:-PT840M
+TRIGGER:-PT1440M
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Hoy en el Metropolitano: Estopa
-TRIGGER:PT600M
+TRIGGER:-PT180M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:62a85d36e97c2b10d147aefc3a80a72b@eventos-metropolitano
+UID:f5715a815d1d6ff6c7924c63a44f8800@eventos-metropolitano
 DTSTAMP:20261130T000000Z
-DTSTART;VALUE=DATE:20270730
-DTEND;VALUE=DATE:20270803
+DTSTART;TZID=Europe/Madrid:20270709T203000
+DTEND;TZID=Europe/Madrid:20270709T233000
+SUMMARY:Estopa
+LOCATION:Estadio Riyadh Air Metropolitano
+DESCRIPTION:Hora: 20:30 h\nAfluencia estimada: Lleno total (Concierto: est
+ adio lleno y colas desde la tarde). Zona complicada aprox. de 16:30 a 00:3
+ 0.
+CATEGORIES:Concierto
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Mañana en el Metropolitano: Estopa
+TRIGGER:-PT1440M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoy en el Metropolitano: Estopa
+TRIGGER:-PT180M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:6b3533dfff76d290431b5e176f3d87d7@eventos-metropolitano
+DTSTAMP:20261130T000000Z
+DTSTART;TZID=Europe/Madrid:20270730T204500
+DTEND;TZID=Europe/Madrid:20270730T234500
 SUMMARY:Harry Styles
 LOCATION:Estadio Riyadh Air Metropolitano
 DESCRIPTION:Hora: 20:45 h\nAfluencia estimada: Lleno total (Concierto: est
@@ -402,12 +512,56 @@ CATEGORIES:Concierto
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Mañana en el Metropolitano: Harry Styles
-TRIGGER:-PT840M
+TRIGGER:-PT1440M
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Hoy en el Metropolitano: Harry Styles
-TRIGGER:PT600M
+TRIGGER:-PT180M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:84b2fd61eefeabec635167eec11a3a2e@eventos-metropolitano
+DTSTAMP:20261130T000000Z
+DTSTART;TZID=Europe/Madrid:20270731T204500
+DTEND;TZID=Europe/Madrid:20270731T234500
+SUMMARY:Harry Styles
+LOCATION:Estadio Riyadh Air Metropolitano
+DESCRIPTION:Hora: 20:45 h\nAfluencia estimada: Lleno total (Concierto: est
+ adio lleno y colas desde la tarde). Zona complicada aprox. de 16:45 a 00:4
+ 5.
+CATEGORIES:Concierto
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Mañana en el Metropolitano: Harry Styles
+TRIGGER:-PT1440M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoy en el Metropolitano: Harry Styles
+TRIGGER:-PT180M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:31dcf882ef8e99ac9c011c431cc35a1e@eventos-metropolitano
+DTSTAMP:20261130T000000Z
+DTSTART;TZID=Europe/Madrid:20270802T204500
+DTEND;TZID=Europe/Madrid:20270802T234500
+SUMMARY:Harry Styles
+LOCATION:Estadio Riyadh Air Metropolitano
+DESCRIPTION:Hora: 20:45 h\nAfluencia estimada: Lleno total (Concierto: est
+ adio lleno y colas desde la tarde). Zona complicada aprox. de 16:45 a 00:4
+ 5.
+CATEGORIES:Concierto
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Mañana en el Metropolitano: Harry Styles
+TRIGGER:-PT1440M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoy en el Metropolitano: Harry Styles
+TRIGGER:-PT180M
 END:VALARM
 END:VEVENT
 END:VCALENDAR
