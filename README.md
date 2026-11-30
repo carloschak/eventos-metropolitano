@@ -9,7 +9,7 @@ Recoge los próximos partidos y conciertos del estadio y los muestra en una pág
 | `recoger_eventos.py` | El script que lee las webs y crea `eventos.json` |
 | `eventos.json` | Los eventos guardados (se regenera cada vez) |
 | `eventos.ics` | Los mismos eventos en formato calendario (Google, Apple, Outlook) |
-| `avisar.py` | Envía avisos por email y/o WhatsApp cuando hay novedades, y los avisos al móvil |
+| `avisar.py` | Elige los eventos de mañana y manda los avisos al móvil |
 | `index.html` | La página que muestra los eventos |
 | `manifest.json`, `sw.js`, `iconos/` | Lo que convierte la web en una app instalable (PWA) |
 | `privacidad.html` | Política de privacidad (enlazada al pie de la página) |
@@ -92,44 +92,6 @@ confirmar, a las 10:00 del día anterior y a las 10:00 del mismo día. Apple Cal
 Calendar suele ignorar los avisos de calendarios suscritos (en ese caso, ponlos a mano en
 la configuración de ese calendario dentro de Google Calendar).
 
-## Avisos por email y WhatsApp
-
-`avisar.py` manda un mensaje cuando aparece un **evento nuevo**, cuando se **confirma o
-cambia una hora**, el día antes de cada evento (**"Mañana en el Metropolitano"**) y el
-mismo día (**"Hoy en el Metropolitano"**), siempre a las 10:00.
-Si no hay nada que contar, no manda nada.
-
-Las llaves se guardan como **Secrets** del repositorio (nunca en el código):
-**Settings → Secrets and variables → Actions → New repository secret**.
-Cada canal funciona solo si tiene sus secrets; puedes activar uno, otro o los dos.
-
-### Email (Gmail)
-
-1. Tu cuenta de Google necesita la **verificación en dos pasos** activada.
-2. Crea una **contraseña de aplicación** en https://myaccount.google.com/apppasswords
-   (ponle de nombre "Metropolitano"). Google te dará 16 letras.
-3. Crea estos secrets:
-   - `EMAIL_USUARIO`: tu dirección de Gmail
-   - `EMAIL_CLAVE`: las 16 letras (sin espacios)
-   - `EMAIL_DESTINO` (opcional): otra dirección a la que enviar; si no, te llega a ti misma
-
-### WhatsApp (CallMeBot)
-
-CallMeBot es un servicio gratuito para avisos personales (no oficial de WhatsApp; ve el
-texto de los mensajes, que aquí son solo eventos públicos).
-
-1. Sigue las instrucciones de https://www.callmebot.com/blog/free-api-whatsapp-messages/
-   (añadir su número a tus contactos y enviarle un mensaje de activación).
-2. Te responderá con tu **apikey**.
-3. Crea estos secrets:
-   - `WHATSAPP_TELEFONO`: tu número con prefijo, p. ej. `+34600111222`
-   - `WHATSAPP_APIKEY`: el número que te ha dado
-
-### Probar los avisos
-
-Actions → "Actualizar eventos y publicar web" → **Run workflow** → marca
-**"Enviar un mensaje de prueba"** → Run workflow. En un par de minutos debería llegarte.
-
 ## Dominio
 
 La web se publica en **https://eventosmadridmetropolitano.es** (GitHub Pages con dominio propio).
@@ -152,7 +114,9 @@ completa y funciona sin conexión con los últimos eventos guardados):
 - **iPhone (Safari):** Apple no permite un botón; sale un aviso que explica
   **Compartir → Añadir a pantalla de inicio**. Desaparece al instalarla o al cerrarlo con la ×.
 
-Con la app instalada (en Android también desde el navegador) aparece **"Activar avisos"**:
+Con la app instalada (en Android también desde el navegador) aparece **"Activar avisos"**, y en la
+barra superior una **campana** que indica si están activados (roja con punto verde) o no (tachada).
+Si están sin activar, pulsar la campana los activa:
 cada día a las 10:00 se manda a los suscriptores un aviso por cada evento del día siguiente,
 p. ej. *"Mañana hay Atlético de Madrid - Viking FK en el Metropolitano a las 21:00"*.
 En iPhone hace falta **iOS 16.4 o posterior** y abrir la web **desde su icono**.

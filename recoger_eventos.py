@@ -28,7 +28,6 @@ from bs4 import BeautifulSoup
 CARPETA = Path(__file__).parent
 ARCHIVO_SALIDA = CARPETA / "eventos.json"
 ARCHIVO_CALENDARIO = CARPETA / "eventos.ics"
-ARCHIVO_CAMBIOS = CARPETA / "cambios.json"  # novedades para avisar.py (no se sube a GitHub)
 
 ESMADRID = "https://www.esmadrid.com"
 ESMADRID_BUSQUEDA = ESMADRID + "/agenda/busqueda?text=metropolitano&page={pagina}"
@@ -297,24 +296,6 @@ def resumen_vecinos(ev):
     return texto
 
 
-def detectar_cambios(recientes, anteriores, hoy):
-    """Compara lo recogido hoy con lo guardado antes y devuelve las novedades:
-    eventos nuevos y horas que se han confirmado o cambiado."""
-    if not anteriores:
-        return []  # primera ejecución: no hay con qué comparar
-    previos = {clave(e): e for e in anteriores}
-    cambios = []
-    for ev in recientes:
-        if (ev.get("fecha_fin") or ev["fecha"]) < hoy:
-            continue
-        viejo = previos.get(clave(ev))
-        if viejo is None:
-            cambios.append({"motivo": "nuevo", "evento": ev})
-        elif ev.get("hora") and ev["hora"] != viejo.get("hora"):
-            cambios.append({"motivo": "hora", "evento": ev, "hora_anterior": viejo.get("hora")})
-    return cambios
-
-
 # ---------------------------------------------------------------------------
 # Calendario (.ics): el formato estándar que entienden Google, Apple y Outlook
 # ---------------------------------------------------------------------------
@@ -431,7 +412,6 @@ def main():
         # esmadrid no ha respondido: no tocamos los archivos y avisamos con un error
         print("\nERROR: no se ha podido recoger ningún evento. Se conservan los datos anteriores.")
         sys.exit(1)
-    cambios = detectar_cambios(recientes, anteriores, hoy)
 
     # Los datos nuevos van primero para que tengan prioridad sobre los viejos
     eventos = combinar([recientes, anteriores])
@@ -441,15 +421,13 @@ def main():
     eventos.sort(key=lambda e: (e["fecha"], e["hora"] or "99:99"))
 
     # Afluencia estimada y franja complicada (se recalculan siempre, por si cambian las reglas)
-    for ev in eventos + [c["evento"] for c in cambios]:
+    for ev in eventos:
         completar_estimaciones(ev)
 
     salida = {"actualizado": hoy, "eventos": eventos}
     ARCHIVO_SALIDA.write_text(json.dumps(salida, ensure_ascii=False, indent=2), encoding="utf-8")
     ARCHIVO_CALENDARIO.write_bytes(generar_ics(eventos, hoy).encode("utf-8"))
-    ARCHIVO_CAMBIOS.write_text(json.dumps(cambios, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"\nGuardados {len(eventos)} eventos en {ARCHIVO_SALIDA.name} y {ARCHIVO_CALENDARIO.name}")
-    print(f"Novedades desde la última vez: {len(cambios)}")
 
 
 if __name__ == "__main__":

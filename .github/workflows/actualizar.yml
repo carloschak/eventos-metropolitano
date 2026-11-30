@@ -15,7 +15,7 @@ on:
   workflow_dispatch:       # permite lanzarlo a mano con un botón
     inputs:
       prueba:
-        description: "Enviar un mensaje de prueba (email, WhatsApp y avisos en el móvil)"
+        description: "Enviar un mensaje de prueba a los avisos en el móvil"
         type: boolean
         default: false
 
@@ -115,11 +115,6 @@ jobs:
       - name: Enviar avisos
         if: ${{ !cancelled() && steps.recoger.outcome == 'success' && github.event_name != 'push' }}
         env:
-          EMAIL_USUARIO: ${{ secrets.EMAIL_USUARIO }}
-          EMAIL_CLAVE: ${{ secrets.EMAIL_CLAVE }}
-          EMAIL_DESTINO: ${{ secrets.EMAIL_DESTINO }}
-          WHATSAPP_TELEFONO: ${{ secrets.WHATSAPP_TELEFONO }}
-          WHATSAPP_APIKEY: ${{ secrets.WHATSAPP_APIKEY }}
           PUSH_API: ${{ vars.PUSH_API }}
           PUSH_ADMIN_TOKEN: ${{ secrets.PUSH_ADMIN_TOKEN }}
           VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}

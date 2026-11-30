@@ -56,7 +56,7 @@
     a { color: var(--acento); text-decoration: none; }
     .contenedor { max-width: 720px; margin: 0 auto; padding: 0 16px; }
 
-    /* Barra superior fija con el nombre y el icono del calendario */
+    /* Barra superior fija con el nombre, la campana de avisos y el icono del calendario */
     .barra {
       position: sticky; top: 0; z-index: 10; background: var(--barra);
       backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
@@ -73,6 +73,18 @@
     }
     .icono:hover { opacity: .75; }
     .icono svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Campana de avisos: tachada y gris si están desactivados; rellena y roja si están activados */
+    .campana { border: 0; padding: 0; position: relative; }
+    .campana .tachado { display: none; }
+    .campana[data-estado="activos"] { color: var(--rojo); }
+    .campana[data-estado="activos"] .cuerpo { fill: currentColor; }
+    .campana[data-estado="activos"]::after {
+      content: ""; position: absolute; top: 6px; right: 6px; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--verde); box-shadow: 0 0 0 2px var(--fondo);
+    }
+    .campana:not([data-estado="activos"]) { color: var(--secundario); }
+    .campana:not([data-estado="activos"]) .tachado { display: inline; }
 
     /* Menú desplegable (usa <details>, sin librerías) */
     details.desplegable { position: relative; }
@@ -206,6 +218,10 @@
     <nav>
       <!-- Solo aparece en navegadores que permiten instalar la web con un botón (Chrome/Edge en Android) -->
       <button class="instalar" id="instalar" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>Instalar app</button>
+      <!-- Campana: muestra si los avisos están activados. Solo aparece si el navegador admite avisos -->
+      <button class="icono campana" id="campana" type="button" hidden title="Activar avisos" aria-label="Activar avisos">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="cuerpo" d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/><path class="tachado" d="M4 4l16 16"/></svg>
+      </button>
       <details class="desplegable">
         <summary class="icono" title="Suscribirse al calendario" aria-label="Suscribirse al calendario"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></summary>
         <div class="menu" role="menu">
@@ -575,8 +591,27 @@
     const api = (cfg.push_api || "").replace(/\/$/, "");
     if (!api || !cfg.vapid) return;   // avisos sin configurar: no se enseña nada
 
-    const ver = (id) => ["push-activar", "push-activos", "push-ios", "push-bloqueados"]
-      .forEach(x => document.getElementById(x).hidden = x !== id);
+    // Campana de la barra superior: refleja el estado. Si se pueden activar, la pulsas y se activan;
+    // en los demás casos lleva a la tarjeta de avisos (para desactivarlos o ver qué hacer).
+    const campana = document.getElementById("campana");
+    const TEXTO_CAMPANA = {
+      "push-activar": "Activar avisos", "push-activos": "Avisos activados",
+      "push-ios": "Avisos desactivados", "push-bloqueados": "Avisos bloqueados",
+    };
+    let estadoActual = "";
+    const ver = (id) => {
+      estadoActual = id;
+      ["push-activar", "push-activos", "push-ios", "push-bloqueados"]
+        .forEach(x => document.getElementById(x).hidden = x !== id);
+      campana.dataset.estado = id === "push-activos" ? "activos" : "inactivos";
+      campana.title = TEXTO_CAMPANA[id];
+      campana.setAttribute("aria-label", TEXTO_CAMPANA[id]);
+      campana.hidden = false;
+    };
+    campana.addEventListener("click", () => {
+      if (estadoActual === "push-activar") return document.getElementById("btn-activar").click();
+      caja.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
     const error = document.getElementById("push-error");
     const mostrarError = (texto) => { error.textContent = texto; error.hidden = !texto; };
 

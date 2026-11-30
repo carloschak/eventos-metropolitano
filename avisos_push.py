@@ -92,7 +92,6 @@ def enviar(eventos_manana, web, prueba=False, sesion=None):
         print("Push: no hay eventos mañana.")
         return None
 
-    # Solo se importa aquí: así los demás canales funcionan aunque falte la librería
     from pywebpush import WebPushException, webpush
 
     sesion = sesion or requests.Session()
