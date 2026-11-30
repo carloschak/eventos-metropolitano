@@ -9,14 +9,14 @@ Recoge los próximos partidos y conciertos del estadio y los muestra en una pág
 | `recoger_eventos.py` | El script que lee las webs y crea `eventos.json` |
 | `eventos.json` | Los eventos guardados (se regenera cada vez) |
 | `eventos.ics` | Los mismos eventos en formato calendario (Google, Apple, Outlook) |
-| `avisar.py` | Elige los eventos de mañana y manda los avisos al móvil |
+| `avisar.py` | Elige los eventos de hoy y de mañana y manda los avisos al móvil |
 | `index.html` | La página que muestra los eventos |
 | `manifest.json`, `sw.js`, `iconos/` | Lo que convierte la web en una app instalable (PWA) |
 | `privacidad.html` | Política de privacidad (enlazada al pie de la página) |
-| `contacto.html` | Formulario de contacto y publicidad (enlazado al pie de la página) |
+| `contacto.html` | Página de contacto y publicidad con el email (enlazada al pie de la página) |
 | `avisos_push.py` | Envía los avisos al móvil (lo llama `avisar.py`) |
 | `generar_claves_vapid.py` | Crea las claves de los avisos al móvil (solo una vez) |
-| `worker/` | El pequeño servidor (Cloudflare) que guarda quién quiere avisos y envía el formulario de contacto |
+| `worker/` | El pequeño servidor (Cloudflare) que guarda quién quiere avisos |
 | `requirements.txt` | Librerías de Python que necesita el script |
 
 ## Cómo usarlo
@@ -117,8 +117,11 @@ completa y funciona sin conexión con los últimos eventos guardados):
 Con la app instalada (en Android también desde el navegador) aparece **"Activar avisos"**, y en la
 barra superior una **campana** que indica si están activados (roja con punto verde) o no (tachada).
 Si están sin activar, pulsar la campana los activa:
-cada día a las 10:00 se manda a los suscriptores un aviso por cada evento del día siguiente,
-p. ej. *"Mañana hay Atlético de Madrid - Viking FK en el Metropolitano a las 21:00"*.
+cada día a las 10:00 se manda a los suscriptores un aviso por cada evento del día siguiente y otro
+por cada evento de ese mismo día, p. ej.:
+
+- *Mañana en el Metropolitano* — *Atlético de Madrid - Viking FK · Mañana, miércoles 2 de diciembre, a las 21:00*
+- *Hoy en el Metropolitano* — *Atlético de Madrid - Viking FK · Hoy, miércoles 2 de diciembre, a las 21:00*
 En iPhone hace falta **iOS 16.4 o posterior** y abrir la web **desde su icono**.
 
 ### Cómo funciona
@@ -198,7 +201,8 @@ el botón de avisos. El botón solo aparece cuando `PUSH_API` y `VAPID_PUBLIC_KE
 1. Abre la web en Chrome → pulsa **Instalar app** (o menú ⋮ → *Instalar aplicación*).
 2. Abre la app desde el icono → **Activar avisos** → **Permitir**.
 3. En GitHub: Actions → Run workflow → marca **"Enviar un mensaje de prueba"**. En un par de
-   minutos llega *"Mensaje de prueba: los avisos en el móvil funcionan"*.
+   minutos llegan los dos avisos de ejemplo («Prueba · Mañana en el Metropolitano» y
+   «Prueba · Hoy en el Metropolitano»), con el próximo evento.
 
 **iPhone (iOS 16.4 o posterior):**
 1. Abre la web en **Safari** → botón **Compartir** (cuadrado con flecha) → **Añadir a pantalla
@@ -217,39 +221,11 @@ suscripciones guardadas: panel de Cloudflare → Storage & Databases → KV → 
 notificaciones, o borrar la app (en esos dos casos la suscripción se borra sola en el siguiente
 envío, cuando el servicio de push responde 404/410).
 
-## Formulario de contacto
+## Contacto
 
-`contacto.html` (enlazada al pie, «Contacto y publicidad») envía los mensajes al mismo Worker de los
-avisos (ruta `/contacto`), que los manda por correo a `contacto@eventosmadridmetropolitano.es` usando
-el SMTP de ese buzón. El correo llega con **Responder a** = el email de quien escribe, así que basta
-con darle a *Responder*.
-
-Contra el spam: un campo oculto que solo rellenan los robots y un máximo de 5 mensajes por hora y
-dirección IP (de la IP solo se guarda un resumen cifrado, y se borra a la hora).
-
-**Ponerlo en marcha (una vez):**
-
-1. En `worker/wrangler.toml`, rellena `SMTP_HOST` con el servidor de **correo saliente (SMTP)** de
-   tu proveedor (lo encuentras en su panel o en la configuración del buzón en el móvil) y, si hace
-   falta, `SMTP_PUERTO` (`465` con SSL o `587` con STARTTLS).
-2. En la carpeta `worker`, guarda el usuario (la dirección completa del buzón) y su contraseña:
-
-   ```bash
-   npx wrangler secret put SMTP_USUARIO
-   ```
-
-   ```bash
-   npx wrangler secret put SMTP_CLAVE
-   ```
-
-3. Publica el Worker:
-
-   ```bash
-   npx wrangler deploy
-   ```
-
-4. Prueba a enviar un mensaje desde https://eventosmadridmetropolitano.es/contacto.html.
-   Si falla, `npx wrangler tail` muestra el error del servidor de correo.
+`contacto.html` (enlazada al pie, «Contacto y publicidad») solo tiene enlaces `mailto:` a
+`contacto@eventosmadridmetropolitano.es`: al pulsarlos se abre el correo del visitante con el asunto
+ya puesto («Contacto desde la web» o «Quiero anunciarme en la web»).
 
 ## Afluencia y zona complicada
 
