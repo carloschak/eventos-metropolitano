@@ -1,7 +1,7 @@
 """
 Avisos push en el móvil (Web Push con claves VAPID).
 
-avisar.py decide QUÉ eventos avisar (los de mañana) y llama a
+avisar.py decide QUÉ eventos avisar (los de mañana y los de hoy) y llama a
 enviar(). Este archivo solo se ocupa de CÓMO enviarlos:
   1. pide la lista de suscriptores al servidor de suscripciones (Cloudflare Worker, carpeta worker/),
   2. envía a cada uno una notificación por evento,
@@ -18,6 +18,7 @@ Variables de entorno (en GitHub: Secrets y Variables de Actions):
 import json
 import os
 import re
+from datetime import date
 from urllib.parse import urlsplit
 
 import requests
@@ -41,24 +42,25 @@ def titulo_corto(titulo):
     return re.sub(r"\s*\([^()]*\)\s*$", "", titulo).strip() or titulo
 
 
-def mensaje_manana(ev, web):
-    """El aviso del día antes: 'Mañana hay [evento] en el Metropolitano a las [hora]'."""
+DIAS = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
+MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
+         "septiembre", "octubre", "noviembre", "diciembre"]
+
+
+def mensaje(ev, web, cuando, prueba=False):
+    """El aviso de un evento. cuando = "manana" (el día antes) o "hoy" (el mismo día).
+    P. ej. título 'Mañana en el Metropolitano' y texto
+    'Atlético de Madrid - Viking FK · Mañana, miércoles 2 de diciembre, a las 21:00'."""
     nombre = titulo_corto(ev["titulo"])
-    cuando = f"a las {ev['hora']}" if ev.get("hora") else "(hora por confirmar)"
+    f = date.fromisoformat(ev["fecha"])
+    fecha = f"{DIAS[f.weekday()]} {f.day} de {MESES[f.month - 1]}"
+    hora = f"a las {ev['hora']}" if ev.get("hora") else "hora por confirmar"
+    dia = "Mañana" if cuando == "manana" else "Hoy"
     return {
-        "title": "Mañana en el Metropolitano",
-        "body": f"Mañana hay {nombre} en el Metropolitano {cuando}",
+        "title": ("Prueba · " if prueba else "") + f"{dia} en el Metropolitano",
+        "body": f"{nombre} · {dia}, {fecha}, {hora}",
         "url": web.rstrip("/") + "/#eventos",
-        "tag": f"manana-{ev['fecha']}-{nombre}"[:64],
-    }
-
-
-def mensaje_prueba(web):
-    return {
-        "title": "Metropolitano",
-        "body": "✅ Mensaje de prueba: los avisos en el móvil funcionan.",
-        "url": web.rstrip("/") + "/",
-        "tag": "prueba",
+        "tag": (f"prueba-{cuando}" if prueba else f"{cuando}-{ev['fecha']}-{nombre}")[:64],
     }
 
 
@@ -78,18 +80,19 @@ def borrar_suscripciones(cfg, sesion, endpoints):
     r.raise_for_status()
 
 
-def enviar(eventos_manana, web, prueba=False, sesion=None):
-    """Envía los avisos push. Devuelve un resumen; lanza un error si algún envío falla
+def enviar(eventos_manana, eventos_hoy, web, prueba=False, ejemplo=None, sesion=None):
+    """Envía los avisos push: el del día antes para eventos_manana y el del mismo día para eventos_hoy.
+    Con prueba=True envía además los dos avisos de ejemplo con el evento 'ejemplo'. Devuelve un resumen; lanza un error si algún envío falla
     por un motivo distinto de 'la suscripción ya no existe'."""
     cfg = configuracion()
     if not cfg:
         print("Push: no configurado, se omite.")
         return None
-    mensajes = [mensaje_manana(e, web) for e in eventos_manana]
-    if prueba:
-        mensajes.insert(0, mensaje_prueba(web))
+    mensajes = [mensaje(e, web, "manana") for e in eventos_manana] + [mensaje(e, web, "hoy") for e in eventos_hoy]
+    if prueba and ejemplo:
+        mensajes = [mensaje(ejemplo, web, "manana", prueba=True), mensaje(ejemplo, web, "hoy", prueba=True)] + mensajes
     if not mensajes:
-        print("Push: no hay eventos mañana.")
+        print("Push: no hay eventos ni hoy ni mañana.")
         return None
 
     from pywebpush import WebPushException, webpush
