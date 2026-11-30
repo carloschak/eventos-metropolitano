@@ -23,7 +23,7 @@ self.addEventListener("activate", ev => {
 });
 
 // Primero la red (para tener siempre los eventos al día); si no hay conexión, la copia guardada.
-// Solo para archivos de esta web: las fuentes y el servidor de avisos van directos.
+// Solo para archivos de esta web: las fuentes, el contador de visitas y el servidor de avisos van directos.
 self.addEventListener("fetch", ev => {
   const url = new URL(ev.request.url);
   if (ev.request.method !== "GET" || url.origin !== location.origin) return;
