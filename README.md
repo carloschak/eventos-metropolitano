@@ -46,38 +46,51 @@ Abre una terminal en esta carpeta.
 
 ## Cómo funciona
 
-- **esmadrid.com**: busca "metropolitano" en su agenda, abre cada resultado y lee los
-  datos estructurados de la página (título, fechas, lugar), la hora del apartado
-  "Horarios" y el tipo del apartado "Tipo". Solo guarda lo que es en el Metropolitano y
-  todavía no ha pasado.
-  La agenda de esmadrid incluye todos los partidos del Atlético en el Metropolitano.
-  (La web del club no se usa: tiene una protección anti-robots para impedir la lectura
-  automática.)
-- **Sin duplicados**: dos eventos son el mismo si coinciden tipo, fecha y título
-  (sin contar mayúsculas ni tildes); dos partidos el mismo día cuentan como uno.
-  Si un evento aparece repetido, se combinan sus datos (por ejemplo, la hora).
-- Si una web falla un día, se conservan los eventos que ya estaban guardados.
+El script lee tres fuentes y las junta. Si una falla, se usan las demás (y si fallan
+todas, se conservan los eventos que ya estaban guardados).
+
+- **esmadrid.com** (web oficial de turismo de Madrid): busca "metropolitano" en su agenda,
+  abre cada resultado y lee los datos estructurados de la página (título, fechas, lugar),
+  la hora del apartado "Horarios" y el tipo del apartado "Tipo". Es la única fuente de
+  eventos que no son del Atlético ni conciertos (p. ej. la final de la Champions).
+- **ESPN** (API pública de calendarios, sin clave): partidos del Atlético en LaLiga,
+  Champions, Europa League, Conference, Copa del Rey y Supercopa; se queda con los que se
+  juegan en el Metropolitano. Da la **hora oficial** en cuanto se confirma; mientras no lo
+  está, solo se usa el día.
+- **livenation.es** (promotora de los conciertos del estadio): lee la página del estadio,
+  con **cada día de concierto por separado** y su hora.
+- La web del club no se usa: tiene una protección anti-robots que impide la lectura
+  automática.
+- **Sin duplicados**: en el estadio no caben dos partidos ni dos conciertos el mismo día,
+  así que dos partidos (o dos conciertos) en la misma fecha cuentan como uno, aunque cada
+  web los titule distinto. Los datos se combinan: el título y el enlace son los de
+  esmadrid si lo tiene, y la hora de ESPN o Live Nation manda sobre la de esmadrid.
+- **Conciertos de varios días**: esmadrid solo da el rango (p. ej. 30 jul – 2 ago). Si
+  Live Nation da los días sueltos, el rango se sustituye por esos días (en ese ejemplo, el
+  1 de agosto no hay concierto).
 
 ## Limitaciones conocidas
 
 - Muchas horas de LaLiga salen como "por confirmar": la Liga las fija pocas semanas antes.
-  Basta con volver a ejecutar el script más adelante.
-- En conciertos de varios días, esmadrid solo da el rango (p. ej. 24–27 junio), no qué
-  días exactos hay concierto.
-- Si esmadrid cambia el diseño de su web, el script podría dejar de encontrar datos.
+  El robot vuelve a mirar cada 3 horas, así que aparecen poco después de anunciarse.
+- Si una de las webs cambia su diseño o su API, esa fuente podría dejar de dar datos (el
+  registro de Actions muestra cuántos eventos ha sacado de cada una).
+- Si un partido cambia de día, el día antiguo se queda guardado hasta que pasa.
 
 ## Actualización automática (GitHub)
 
-El archivo `.github/workflows/actualizar.yml` le dice a GitHub que, **cada día a las 10:00
-(hora de Madrid, también en verano)**, ejecute el script, guarde el `eventos.json` nuevo,
-vuelva a publicar la web en GitHub Pages y envíe los avisos. GitHub puede retrasar unos
-minutos las tareas programadas.
+El archivo `.github/workflows/actualizar.yml` le dice a GitHub que, **cada 3 horas**, ejecute
+el script, guarde el `eventos.json` nuevo y vuelva a publicar la web en GitHub Pages.
+Los **avisos al móvil** solo se envían una vez al día, **a las 10:00 (hora de Madrid,
+también en verano)**. GitHub puede retrasar unos minutos las tareas programadas.
 
 Al subir cambios de código, el robot actualiza la web pero **no** envía avisos.
 
 - **Ver si ha funcionado**: pestaña **Actions** del repositorio. Verde = bien, rojo = error.
-- **Actualizar ahora mismo**: Actions → "Actualizar eventos y publicar web" → **Run workflow**.
-- **Cambiar la hora**: en el archivo hay dos líneas `cron` (va en hora UTC, sin horario de
+- **Actualizar ahora mismo**: Actions → "Actualizar eventos y publicar web" → **Run workflow**
+  (esto también envía los avisos del día).
+- **Cambiar la frecuencia**: la línea `cron: "30 */3 * * *"` (cada 3 horas, en hora UTC).
+- **Cambiar la hora de los avisos**: hay dos líneas `cron` (van en hora UTC, sin horario de
   verano): `0 8` es las 10:00 de Madrid en verano y `0 9` en invierno. Si las cambias,
   cambia también esas mismas horas en el paso "comprobar" del archivo.
 

@@ -4,34 +4,40 @@
     {
       "fecha": "2026-12-06",
       "fecha_fin": null,
-      "hora": null,
+      "hora": "21:00",
       "tipo": "partido",
       "titulo": "Atlético de Madrid - Real Betis (LALIGA EA SPORTS)",
       "lugar": "Estadio Riyadh Air Metropolitano",
       "url": "https://www.esmadrid.com/agenda/atletico-madrid-real-betis-laliga-ea-sports-estadio-metropolitano",
-      "fuente": "esmadrid.com",
+      "fuente": "esmadrid.com + espn.com",
       "afluencia": {
         "nivel": 2,
         "texto": "Mucha gente",
         "motivo": "Rival con mucha afición"
       },
-      "zona_complicada": null
+      "zona_complicada": {
+        "desde": "18:30",
+        "hasta": "23:45"
+      }
     },
     {
       "fecha": "2026-12-13",
       "fecha_fin": null,
-      "hora": null,
+      "hora": "14:00",
       "tipo": "partido",
       "titulo": "Atlético de Madrid - Valencia CF (LALIGA EA SPORTS)",
       "lugar": "Estadio Riyadh Air Metropolitano",
       "url": "https://www.esmadrid.com/agenda/atletico-madrid-valencia-cf-laliga-ea-sports-estadio-riyadh-air-metropolitano",
-      "fuente": "esmadrid.com",
+      "fuente": "esmadrid.com + espn.com",
       "afluencia": {
         "nivel": 2,
         "texto": "Mucha gente",
         "motivo": "Rival con mucha afición"
       },
-      "zona_complicada": null
+      "zona_complicada": {
+        "desde": "11:30",
+        "hasta": "16:45"
+      }
     },
     {
       "fecha": "2027-01-10",
@@ -41,7 +47,7 @@
       "titulo": "Atlético de Madrid - R. Racing Club (LALIGA EA SPORTS)",
       "lugar": "Estadio Riyadh Air Metropolitano",
       "url": "https://www.esmadrid.com/agenda/atletico-madrid-r-racing-club-laliga-ea-sports-estadio-riyadh-air-metropolitano",
-      "fuente": "esmadrid.com",
+      "fuente": "esmadrid.com + espn.com",
       "afluencia": {
         "nivel": 1,
         "texto": "Afluencia normal",
@@ -57,7 +63,7 @@
       "titulo": "Atlético de Madrid - Real Sociedad (LALIGA EA SPORTS)",
       "lugar": "Estadio Riyadh Air Metropolitano",
       "url": "https://www.esmadrid.com/agenda/atletico-madrid-real-sociedad-laliga-ea-sports-estadio-metropolitano",
-      "fuente": "esmadrid.com",
+      "fuente": "esmadrid.com + espn.com",
       "afluencia": {
         "nivel": 2,
         "texto": "Mucha gente",
@@ -73,7 +79,7 @@
       "titulo": "Atlético de Madrid - Fenerbahçe SK (UEFA Champions League. Fase Liga. Jornada 8)",
       "lugar": "Estadio Riyadh Air Metropolitano",
       "url": "https://www.esmadrid.com/agenda/atletico-madrid-fenerbahce-sk-uefa-champions-league-estadio-metropolitano",
-      "fuente": "esmadrid.com",
+      "fuente": "esmadrid.com + espn.com",
       "afluencia": {
         "nivel": 2,
         "texto": "Mucha gente",
@@ -92,7 +98,7 @@
       "titulo": "Atlético de Madrid - RCD Espanyol (LALIGA EA SPORTS)",
       "lugar": "Estadio Riyadh Air Metropolitano",
       "url": "https://www.esmadrid.com/agenda/atletico-madrid-rcd-espanyol-laliga-ea-sports-estadio-riyadh-air-metropolitano",
-      "fuente": "esmadrid.com",
+      "fuente": "esmadrid.com + espn.com",
       "afluencia": {
         "nivel": 1,
         "texto": "Afluencia normal",
@@ -108,7 +114,7 @@
       "titulo": "Atlético de Madrid - Elche CF (LALIGA EA SPORTS)",
       "lugar": "Estadio Riyadh Air Metropolitano",
       "url": "https://www.esmadrid.com/agenda/atletico-madrid-elche-cf-laliga-ea-sports-estadio-riyadh-air-metropolitano",
-      "fuente": "esmadrid.com",
+      "fuente": "esmadrid.com + espn.com",
       "afluencia": {
         "nivel": 1,
         "texto": "Afluencia normal",
@@ -124,7 +130,23 @@
       "titulo": "Atlético de Madrid - RC Celta de Vigo (LALIGA EA SPORTS)",
       "lugar": "Estadio Riyadh Air Metropolitano",
       "url": "https://www.esmadrid.com/agenda/atletico-madrid-rc-celta-vigo-laliga-ea-sports-estadio-metropolitano",
-      "fuente": "esmadrid.com",
+      "fuente": "esmadrid.com + espn.com",
+      "afluencia": {
+        "nivel": 1,
+        "texto": "Afluencia normal",
+        "motivo": "Partido de liga habitual"
+      },
+      "zona_complicada": null
+    },
+    {
+      "fecha": "2027-03-21",
+      "fecha_fin": null,
+      "hora": null,
+      "tipo": "partido",
+      "titulo": "Atlético de Madrid - Getafe (LaLiga)",
+      "lugar": "Estadio Riyadh Air Metropolitano",
+      "url": "https://www.espn.com/soccer/match/_/gameId/401882646/getafe-atletico-madrid",
+      "fuente": "espn.com",
       "afluencia": {
         "nivel": 1,
         "texto": "Afluencia normal",
@@ -140,7 +162,7 @@
       "titulo": "Atlético de Madrid - Levante UD (LALIGA EA SPORTS)",
       "lugar": "Estadio Riyadh Air Metropolitano",
       "url": "https://www.esmadrid.com/agenda/atletico-madrid-levante-ud-laliga-ea-sports-estadio-riyadh-air-metropolitano",
-      "fuente": "esmadrid.com",
+      "fuente": "esmadrid.com + espn.com",
       "afluencia": {
         "nivel": 1,
         "texto": "Afluencia normal",
@@ -156,7 +178,7 @@
       "titulo": "Atlético de Madrid - Sevilla FC (LALIGA EA SPORTS)",
       "lugar": "Estadio Riyadh Air Metropolitano",
       "url": "https://www.esmadrid.com/agenda/atletico-madrid-sevilla-fc-laliga-ea-sports-estadio-metropolitano",
-      "fuente": "esmadrid.com",
+      "fuente": "esmadrid.com + espn.com",
       "afluencia": {
         "nivel": 2,
         "texto": "Mucha gente",
@@ -172,7 +194,7 @@
       "titulo": "Atlético de Madrid - Deportivo Alavés (LALIGA EA SPORTS)",
       "lugar": "Estadio Riyadh Air Metropolitano",
       "url": "https://www.esmadrid.com/agenda/atletico-madrid-deportivo-alaves-laliga-ea-sports-estadio-metropolitano",
-      "fuente": "esmadrid.com",
+      "fuente": "esmadrid.com + espn.com",
       "afluencia": {
         "nivel": 1,
         "texto": "Afluencia normal",
@@ -188,7 +210,7 @@
       "titulo": "Atlético de Madrid - Rayo Vallecano (LALIGA EA SPORTS)",
       "lugar": "Estadio Riyadh Air Metropolitano",
       "url": "https://www.esmadrid.com/agenda/atletico-madrid-rayo-vallecano-laliga-ea-sports-estadio-metropolitano",
-      "fuente": "esmadrid.com",
+      "fuente": "esmadrid.com + espn.com",
       "afluencia": {
         "nivel": 1,
         "texto": "Afluencia normal",
@@ -204,7 +226,7 @@
       "titulo": "Atlético de Madrid - Athletic Club Bilbao (LALIGA EA SPORTS)",
       "lugar": "Estadio Riyadh Air Metropolitano",
       "url": "https://www.esmadrid.com/agenda/atletico-madrid-athletic-club-bilbao-laliga-ea-sports-estadio-metropolitano",
-      "fuente": "esmadrid.com",
+      "fuente": "esmadrid.com + espn.com",
       "afluencia": {
         "nivel": 2,
         "texto": "Mucha gente",
@@ -230,13 +252,13 @@
     },
     {
       "fecha": "2027-06-24",
-      "fecha_fin": "2027-06-27",
+      "fecha_fin": null,
       "hora": "20:00",
       "tipo": "concierto",
       "titulo": "Karol G",
       "lugar": "Estadio Riyadh Air Metropolitano",
       "url": "https://www.esmadrid.com/agenda/karol-g-estadio-riyadh-air-metropolitano",
-      "fuente": "esmadrid.com",
+      "fuente": "esmadrid.com + livenation.es",
       "afluencia": {
         "nivel": 3,
         "texto": "Lleno total",
@@ -248,30 +270,147 @@
       }
     },
     {
-      "fecha": "2027-07-09",
+      "fecha": "2027-06-25",
       "fecha_fin": null,
-      "hora": null,
+      "hora": "20:00",
       "tipo": "concierto",
-      "titulo": "Estopa",
+      "titulo": "Karol G",
       "lugar": "Estadio Riyadh Air Metropolitano",
-      "url": "https://www.esmadrid.com/agenda/estopa-estadio-riyadh-air-metropolitano",
-      "fuente": "esmadrid.com",
+      "url": "https://www.esmadrid.com/agenda/karol-g-estadio-riyadh-air-metropolitano",
+      "fuente": "livenation.es",
       "afluencia": {
         "nivel": 3,
         "texto": "Lleno total",
         "motivo": "Concierto: estadio lleno y colas desde la tarde"
       },
-      "zona_complicada": null
+      "zona_complicada": {
+        "desde": "16:00",
+        "hasta": "00:00"
+      }
+    },
+    {
+      "fecha": "2027-06-26",
+      "fecha_fin": null,
+      "hora": "20:00",
+      "tipo": "concierto",
+      "titulo": "Karol G",
+      "lugar": "Estadio Riyadh Air Metropolitano",
+      "url": "https://www.esmadrid.com/agenda/karol-g-estadio-riyadh-air-metropolitano",
+      "fuente": "livenation.es",
+      "afluencia": {
+        "nivel": 3,
+        "texto": "Lleno total",
+        "motivo": "Concierto: estadio lleno y colas desde la tarde"
+      },
+      "zona_complicada": {
+        "desde": "16:00",
+        "hasta": "00:00"
+      }
+    },
+    {
+      "fecha": "2027-06-27",
+      "fecha_fin": null,
+      "hora": "20:00",
+      "tipo": "concierto",
+      "titulo": "Karol G",
+      "lugar": "Estadio Riyadh Air Metropolitano",
+      "url": "https://www.esmadrid.com/agenda/karol-g-estadio-riyadh-air-metropolitano",
+      "fuente": "livenation.es",
+      "afluencia": {
+        "nivel": 3,
+        "texto": "Lleno total",
+        "motivo": "Concierto: estadio lleno y colas desde la tarde"
+      },
+      "zona_complicada": {
+        "desde": "16:00",
+        "hasta": "00:00"
+      }
+    },
+    {
+      "fecha": "2027-07-08",
+      "fecha_fin": null,
+      "hora": "20:30",
+      "tipo": "concierto",
+      "titulo": "Estopa",
+      "lugar": "Estadio Riyadh Air Metropolitano",
+      "url": "https://www.livenation.es/event/estopa-gira-la-mkt-madrid-tickets-edp1712039",
+      "fuente": "livenation.es",
+      "afluencia": {
+        "nivel": 3,
+        "texto": "Lleno total",
+        "motivo": "Concierto: estadio lleno y colas desde la tarde"
+      },
+      "zona_complicada": {
+        "desde": "16:30",
+        "hasta": "00:30"
+      }
+    },
+    {
+      "fecha": "2027-07-09",
+      "fecha_fin": null,
+      "hora": "20:30",
+      "tipo": "concierto",
+      "titulo": "Estopa",
+      "lugar": "Estadio Riyadh Air Metropolitano",
+      "url": "https://www.esmadrid.com/agenda/estopa-estadio-riyadh-air-metropolitano",
+      "fuente": "esmadrid.com + livenation.es",
+      "afluencia": {
+        "nivel": 3,
+        "texto": "Lleno total",
+        "motivo": "Concierto: estadio lleno y colas desde la tarde"
+      },
+      "zona_complicada": {
+        "desde": "16:30",
+        "hasta": "00:30"
+      }
     },
     {
       "fecha": "2027-07-30",
-      "fecha_fin": "2027-08-02",
+      "fecha_fin": null,
       "hora": "20:45",
       "tipo": "concierto",
       "titulo": "Harry Styles",
       "lugar": "Estadio Riyadh Air Metropolitano",
       "url": "https://www.esmadrid.com/agenda/harry-styles-estadio-riyadh-air-metropolitano",
-      "fuente": "esmadrid.com",
+      "fuente": "esmadrid.com + livenation.es",
+      "afluencia": {
+        "nivel": 3,
+        "texto": "Lleno total",
+        "motivo": "Concierto: estadio lleno y colas desde la tarde"
+      },
+      "zona_complicada": {
+        "desde": "16:45",
+        "hasta": "00:45"
+      }
+    },
+    {
+      "fecha": "2027-07-31",
+      "fecha_fin": null,
+      "hora": "20:45",
+      "tipo": "concierto",
+      "titulo": "Harry Styles",
+      "lugar": "Estadio Riyadh Air Metropolitano",
+      "url": "https://www.esmadrid.com/agenda/harry-styles-estadio-riyadh-air-metropolitano",
+      "fuente": "livenation.es",
+      "afluencia": {
+        "nivel": 3,
+        "texto": "Lleno total",
+        "motivo": "Concierto: estadio lleno y colas desde la tarde"
+      },
+      "zona_complicada": {
+        "desde": "16:45",
+        "hasta": "00:45"
+      }
+    },
+    {
+      "fecha": "2027-08-02",
+      "fecha_fin": null,
+      "hora": "20:45",
+      "tipo": "concierto",
+      "titulo": "Harry Styles",
+      "lugar": "Estadio Riyadh Air Metropolitano",
+      "url": "https://www.esmadrid.com/agenda/harry-styles-estadio-riyadh-air-metropolitano",
+      "fuente": "livenation.es",
       "afluencia": {
         "nivel": 3,
         "texto": "Lleno total",
