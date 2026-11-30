@@ -1,5 +1,4 @@
 __pycache__/
-cambios.json
 
 # Secretos y archivos locales: nunca se suben
 .env
