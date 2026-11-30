@@ -85,6 +85,14 @@
     }
     .campana:not([data-estado="activos"]) { color: var(--secundario); }
     .campana:not([data-estado="activos"]) .tachado { display: inline; }
+    .campana:disabled { opacity: .5; cursor: progress; }
+
+    /* Mensaje breve tras pulsar la campana */
+    .toast {
+      position: fixed; z-index: 40; left: 50%; top: calc(64px + env(safe-area-inset-top, 0px)); transform: translateX(-50%);
+      max-width: min(420px, calc(100vw - 32px)); background: var(--texto); color: var(--fondo);
+      font-size: 14px; font-weight: 500; padding: 10px 16px; border-radius: 14px; box-shadow: 0 8px 30px rgba(0,0,0,.25);
+    }
 
     /* Menú desplegable (usa <details>, sin librerías) */
     details.desplegable { position: relative; }
@@ -282,6 +290,8 @@
   <p class="pie" id="estado"></p>
   <p class="pie"><a href="contacto.html">Contacto y publicidad</a> · <a href="privacidad.html">Política de privacidad</a></p>
 </main>
+
+<p class="toast" id="toast" role="status" hidden></p>
 
 <!-- Banner de iPhone: explica cómo instalar la web. No aparece si ya está instalada o si se cerró. -->
 <div class="banner-ios" id="banner-ios" role="dialog" aria-label="Instalar la app" hidden>
@@ -591,8 +601,8 @@
     const api = (cfg.push_api || "").replace(/\/$/, "");
     if (!api || !cfg.vapid) return;   // avisos sin configurar: no se enseña nada
 
-    // Campana de la barra superior: refleja el estado. Si se pueden activar, la pulsas y se activan;
-    // en los demás casos lleva a la tarjeta de avisos (para desactivarlos o ver qué hacer).
+    // Campana de la barra superior: refleja el estado y al pulsarla activa o desactiva los avisos.
+    // Si no se pueden activar (iPhone sin instalar, avisos bloqueados) explica qué hacer.
     const campana = document.getElementById("campana");
     const TEXTO_CAMPANA = {
       "push-activar": "Activar avisos", "push-activos": "Avisos activados",
@@ -608,9 +618,23 @@
       campana.setAttribute("aria-label", TEXTO_CAMPANA[id]);
       campana.hidden = false;
     };
-    campana.addEventListener("click", () => {
-      if (estadoActual === "push-activar") return document.getElementById("btn-activar").click();
-      caja.scrollIntoView({ behavior: "smooth", block: "center" });
+    const toast = document.getElementById("toast");
+    let temporizador;
+    const avisoBreve = (texto, segundos = 3) => {
+      toast.textContent = texto; toast.hidden = false;
+      clearTimeout(temporizador);
+      temporizador = setTimeout(() => { toast.hidden = true; }, segundos * 1000);
+    };
+    campana.addEventListener("click", async () => {
+      if (estadoActual === "push-activar") {
+        if (await activar(campana)) avisoBreve("Avisos activados: te avisaremos el día antes y el mismo día.");
+      } else if (estadoActual === "push-activos") {
+        if (await desactivar(campana)) avisoBreve("Avisos desactivados.");
+      } else {
+        // No se pueden activar desde aquí: se enseña la explicación de la tarjeta
+        avisoBreve(document.getElementById(estadoActual).textContent.replace(/\s+/g, " ").trim(), 7);
+        caja.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
     });
     const error = document.getElementById("push-error");
     const mostrarError = (texto) => { error.textContent = texto; error.hidden = !texto; };
@@ -632,30 +656,35 @@
       ver(sub && Notification.permission === "granted" ? "push-activos" : "push-activar");
     }
 
-    // El permiso se pide solo aquí, al pulsar el botón (nunca al cargar la página)
-    document.getElementById("btn-activar").addEventListener("click", async (ev) => {
-      const boton = ev.currentTarget;
-      boton.disabled = true;
+    // Activar y desactivar: los usan la tarjeta y la campana. Devuelven true si salió bien.
+    // El permiso se pide solo aquí, al pulsar un botón (nunca al cargar la página).
+    let ocupado = false;
+    async function activar(boton) {
+      if (ocupado) return false;
+      ocupado = boton.disabled = true;
       mostrarError("");
       try {
         const permiso = await Notification.requestPermission();
-        if (permiso !== "granted") return await actualizar();
+        if (permiso !== "granted") { await actualizar(); return false; }
         const listo = await navigator.serviceWorker.ready;
         const sub = await listo.pushManager.subscribe({
           userVisibleOnly: true, applicationServerKey: claveABytes(cfg.vapid) });
         await llamar("/suscribir", sub.toJSON());
         await actualizar();
+        return true;
       } catch (e) {
         console.error(e);
-        mostrarError("No se han podido activar los avisos. Comprueba la conexión e inténtalo de nuevo.");
+        const texto = "No se han podido activar los avisos. Comprueba la conexión e inténtalo de nuevo.";
+        mostrarError(texto); avisoBreve(texto, 5);
+        return false;
       } finally {
-        boton.disabled = false;
+        ocupado = boton.disabled = false;
       }
-    });
+    }
 
-    document.getElementById("btn-baja").addEventListener("click", async (ev) => {
-      const boton = ev.currentTarget;
-      boton.disabled = true;
+    async function desactivar(boton) {
+      if (ocupado) return false;
+      ocupado = boton.disabled = true;
       mostrarError("");
       try {
         const sub = await (await navigator.serviceWorker.ready).pushManager.getSubscription();
@@ -664,13 +693,19 @@
           await sub.unsubscribe();                             // y luego del navegador
         }
         await actualizar();
+        return true;
       } catch (e) {
         console.error(e);
-        mostrarError("No se ha podido completar la baja. Comprueba la conexión e inténtalo de nuevo.");
+        const texto = "No se ha podido completar la baja. Comprueba la conexión e inténtalo de nuevo.";
+        mostrarError(texto); avisoBreve(texto, 5);
+        return false;
       } finally {
-        boton.disabled = false;
+        ocupado = boton.disabled = false;
       }
-    });
+    }
+
+    document.getElementById("btn-activar").addEventListener("click", ev => activar(ev.currentTarget));
+    document.getElementById("btn-baja").addEventListener("click", ev => desactivar(ev.currentTarget));
 
     // Si el usuario cambia el permiso en los ajustes y vuelve, se actualiza la tarjeta
     navigator.permissions?.query({ name: "notifications" })
