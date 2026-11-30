@@ -240,7 +240,7 @@ envío, cuando el servicio de push responde 404/410).
 ## Contador de visitas
 
 La web usa [GoatCounter](https://www.goatcounter.com), gratuito y sin cookies (no hace falta banner de consentimiento).
-Está en `index.html`, `contacto.html` y `privacidad.html` (una línea al final del `<head>`).
+Está en `index.html`, `contacto.html` y `privacidad.html` (una línea al final del `<head>`). La política de privacidad no lo menciona.
 
 Las visitas se ven en https://eventos-metropolitano.goatcounter.com. En *Settings* puedes hacer públicas las estadísticas para enseñárselas a anunciantes.
 
