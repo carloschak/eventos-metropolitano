@@ -150,17 +150,15 @@
       border: 0; padding: 7px 14px; border-radius: 980px; cursor: pointer;
     }
     .filtros button[aria-pressed="true"] { background: var(--texto); color: var(--fondo); }
-    .nota { color: var(--secundario); font-size: 13px; margin: 10px 4px 0; }
 
     /* Lista agrupada por meses */
     .mes { font-size: 13px; font-weight: 600; color: var(--secundario); text-transform: uppercase; letter-spacing: .06em; margin: 22px 4px 8px; }
     .grupo { background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--radio); overflow: hidden; }
     .fila {
       display: grid; grid-template-columns: 44px 1fr auto; gap: 4px 12px; align-items: center;
-      padding: 12px 14px; border-top: 1px solid var(--linea); cursor: pointer;
+      padding: 12px 14px; border-top: 1px solid var(--linea);
     }
     .fila:first-child { border-top: 0; }
-    .fila:hover { background: color-mix(in srgb, var(--segmento) 50%, transparent); }
     .dia { text-align: center; line-height: 1.1; grid-row: 1 / span 2; align-self: start; padding-top: 2px; }
     .dia b { display: block; font-size: 20px; font-weight: 600; }
     .dia small { font-size: 11px; color: var(--secundario); text-transform: uppercase; }
@@ -274,7 +272,6 @@
       <button data-tipo="partido" aria-pressed="false">Partidos</button>
       <button data-tipo="concierto" aria-pressed="false">Conciertos</button>
     </div>
-    <p class="nota">Toca un evento para añadirlo a tu calendario.</p>
     <div id="lista"><p class="vacio">Cargando eventos…</p></div>
   </section>
 
@@ -469,11 +466,10 @@
     caja.hidden = false;
   }
 
-  // Fila de la lista; al tocarla muestra los botones para añadirla al calendario
+  // Fila de la lista, con los botones para añadir el evento al calendario
   function fila(e) {
     const { principal, comp } = partirTitulo(e.titulo);
     const f = el("article", "fila");
-    f.tabIndex = 0;
 
     const dia = el("div", "dia");
     dia.append(el("b", null, aFecha(e.fecha).getDate()), el("small", null, corta(e.fecha, { weekday: "short" })));
@@ -496,15 +492,8 @@
     }
 
     const acciones = el("div", "acciones");
-    acciones.hidden = true;
     botonesCalendario(e, acciones, true);
     f.append(acciones);
-    const alternar = (ev) => {
-      if (ev.target.closest("a")) return;
-      acciones.hidden = !acciones.hidden;
-    };
-    f.addEventListener("click", alternar);
-    f.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); alternar(ev); } });
     return f;
   }
 
