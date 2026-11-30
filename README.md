@@ -14,6 +14,9 @@ Recoge los próximos partidos y conciertos del estadio y los muestra en una pág
 | `manifest.json`, `sw.js`, `iconos/` | Lo que convierte la web en una app instalable (PWA) |
 | `privacidad.html` | Política de privacidad (enlazada al pie de la página) |
 | `contacto.html` | Página de contacto y publicidad con el email (enlazada al pie de la página) |
+| `compartir.png` | La imagen que sale al compartir el enlace en WhatsApp, Instagram, X… (1200×630) |
+| `404.html` | La página que sale si alguien abre una dirección que no existe |
+| `robots.txt`, `sitemap.xml` | Le dicen a Google qué páginas hay para que la encuentre antes |
 | `avisos_push.py` | Envía los avisos al móvil (lo llama `avisar.py`) |
 | `generar_claves_vapid.py` | Crea las claves de los avisos al móvil (solo una vez) |
 | `worker/` | El pequeño servidor (Cloudflare) que guarda quién quiere avisos |
