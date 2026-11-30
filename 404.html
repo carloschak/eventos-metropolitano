@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Página no encontrada · Eventos Madrid Metropolitano</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Metropolitano">
+  <style>
+    :root { --fondo: #f5f5f7; --superficie: #fff; --texto: #1d1d1f; --secundario: #6e6e73; --linea: rgba(0,0,0,.12);
+            --acento: #0071e3; --acento-hover: #0077ed; }
+    @media (prefers-color-scheme: dark) {
+      :root { --fondo: #000; --superficie: #1c1c1e; --texto: #f5f5f7; --secundario: #a1a1a6; --linea: rgba(255,255,255,.16);
+              --acento: #2997ff; --acento-hover: #47a6ff; }
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0; background: var(--fondo); color: var(--texto);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", Roboto, sans-serif;
+      font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: 680px; margin: 0 auto; padding: 32px 20px 64px; }
+    a { color: var(--acento); }
+    h1 { font-size: clamp(30px, 6vw, 40px); letter-spacing: -.025em; line-height: 1.1; margin: 16px 0 8px; }
+    .intro { color: var(--secundario); margin: 0 0 8px; }
+    .volver { font-size: 15px; text-decoration: none; }
+    .caja { background: var(--superficie); border: 1px solid var(--linea); border-radius: 16px; padding: 20px; margin-top: 24px; }
+    .caja p { margin: 0 0 16px; }
+    .acciones { display: flex; gap: 10px; flex-wrap: wrap; }
+    .boton, .boton-sec {
+      display: inline-flex; align-items: center; font-size: 16px; font-weight: 600; text-decoration: none;
+      border-radius: 980px; padding: 10px 22px;
+    }
+    .boton { background: var(--acento); color: #fff; }
+    .boton:hover { background: var(--acento-hover); }
+    .boton-sec { border: 1px solid var(--linea); color: var(--acento); background: var(--superficie); }
+    .boton-sec:hover { border-color: var(--acento); }
+  </style>
+</head>
+<body>
+<!-- GitHub Pages enseña esta página en cualquier dirección que no exista (por eso los enlaces empiezan por /) -->
+<main>
+  <h1>Esta página no existe</h1>
+  <p class="intro">Puede que el enlace esté mal copiado o que la página ya no exista.</p>
+  <div class="caja">
+    <p>Los próximos partidos y conciertos del estadio están en la página principal.</p>
+    <div class="acciones">
+      <a class="boton" href="/">Ver los eventos</a>
+      <a class="boton-sec" href="/contacto.html">Contacto</a>
+    </div>
+  </div>
+</main>
+</body>
+</html>

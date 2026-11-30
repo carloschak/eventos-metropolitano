@@ -5,6 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Eventos Madrid Metropolitano</title>
   <meta name="description" content="Próximos partidos y conciertos en el estadio Riyadh Air Metropolitano de Madrid, con la afluencia estimada y la franja horaria complicada para el barrio.">
+  <link rel="canonical" href="https://eventosmadridmetropolitano.es/">
+  <!-- Vista previa al compartir el enlace (WhatsApp, Instagram, X, Telegram…).
+       La imagen tiene que ir con la dirección completa; si cambias compartir.png, cámbiale
+       el nombre (p. ej. compartir2.png) para que WhatsApp no siga enseñando la antigua. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Eventos Madrid Metropolitano">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:url" content="https://eventosmadridmetropolitano.es/">
+  <meta property="og:title" content="¿Hay partido o concierto en el Metropolitano?">
+  <meta property="og:description" content="Próximos partidos y conciertos del estadio, con la hora, cuánta gente se espera y cuándo se llena el barrio. Con avisos en el móvil.">
+  <meta property="og:image" content="https://eventosmadridmetropolitano.es/compartir.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Eventos Madrid Metropolitano: partidos y conciertos en el estadio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="¿Hay partido o concierto en el Metropolitano?">
+  <meta name="twitter:description" content="Próximos partidos y conciertos del estadio, con la hora y cuándo se llena el barrio.">
+  <meta name="twitter:image" content="https://eventosmadridmetropolitano.es/compartir.png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <!-- App instalable (PWA): manifest, color de la barra del sistema y etiquetas de Apple -->
   <link rel="manifest" href="manifest.json">
@@ -262,6 +280,9 @@
     <!-- Estado 3: iPhone sin instalar (Apple solo permite avisos desde la pantalla de inicio) -->
     <p id="push-ios" class="aviso-push" hidden>Para recibir avisos en iPhone, primero añade esta web a la pantalla de inicio
       (botón <strong>Compartir</strong> → <strong>Añadir a pantalla de inicio</strong>) y ábrela desde su icono.</p>
+    <!-- Estado 5: abierta dentro de Instagram, Facebook, TikTok… (esos navegadores no admiten avisos) -->
+    <p id="push-app" class="aviso-push" hidden>Estás viendo la web dentro de otra app y desde aquí no se pueden activar
+      los avisos. Pulsa el menú <strong>⋯</strong> y elige <strong>Abrir en el navegador</strong> (Safari o Chrome).</p>
     <!-- Estado 4: el usuario los bloqueó en el navegador -->
     <p id="push-bloqueados" class="aviso-push" hidden>Has bloqueado los avisos para esta web. Para activarlos, permite las
       notificaciones en los ajustes del navegador (o del móvil) y vuelve a esta página.</p>
@@ -289,6 +310,8 @@
   </section>
   <p class="pie" id="estado"></p>
   <p class="pie"><a href="contacto.html">Contacto y publicidad</a> · <a href="privacidad.html">Política de privacidad</a></p>
+  <p class="pie">Web independiente y no oficial: no tiene relación con el Club Atlético de Madrid, con el estadio
+    ni con los organizadores de los eventos. Los datos son orientativos; confírmalos en la web oficial de cada evento.</p>
 </main>
 
 <p class="toast" id="toast" role="status" hidden></p>
@@ -297,9 +320,12 @@
 <div class="banner-ios" id="banner-ios" role="dialog" aria-label="Instalar la app" hidden>
   <img src="apple-touch-icon.png" alt="">
   <div>
-    <b>Instala la app</b>
-    <p>Pulsa <svg class="compartir" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M6 11H5v10h14V11h-1"/></svg>
-      <strong>Compartir</strong> y luego <strong>Añadir a pantalla de inicio</strong>. Así podrás recibir avisos.</p>
+    <b id="banner-titulo">Instala la app</b>
+    <p id="banner-ios-texto">Pulsa <svg class="compartir" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M6 11H5v10h14V11h-1"/></svg>
+      <strong>Compartir</strong> y luego <strong>Añadir a pantalla de inicio</strong>. Así podrás recibir avisos.
+      Si la has abierto desde WhatsApp u otra app, ábrela antes en <strong>Safari</strong>.</p>
+    <p id="banner-app-texto" hidden>Pulsa el menú <strong>⋯</strong> y elige <strong>Abrir en el navegador</strong>.
+      Dentro de esta app no se puede instalar la web ni recibir avisos.</p>
   </div>
   <button type="button" id="cerrar-banner" aria-label="Cerrar">×</button>
 </div>
@@ -552,6 +578,10 @@
      ------------------------------------------------------------------ */
   const esIOS = /iPad|iPhone|iPod/.test(navigator.userAgent)
     || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);  // iPad con iPadOS
+  // Navegadores dentro de otras apps (Instagram, Facebook, TikTok…): no permiten instalar ni avisos.
+  // (WhatsApp abre los enlaces con Safari o Chrome por dentro y no se puede distinguir: el banner lo menciona.)
+  const enApp = /FBAN|FBAV|FB_IAB|Instagram|TikTok|musical_ly|BytedanceWebview|Snapchat|Twitter|LinkedInApp|\bLine\//i
+    .test(navigator.userAgent);
   const instalada = () => window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 
   // El service worker permite abrir la web sin conexión y recibir avisos
@@ -582,10 +612,16 @@
   const leer = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
   const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
   const banner = document.getElementById("banner-ios");
-  if (esIOS && !instalada() && !leer("banner-ios-cerrado")) banner.hidden = false;
+  if (enApp && !leer("banner-app-cerrado")) {
+    document.getElementById("banner-titulo").textContent = "Ábrela en el navegador";
+    document.getElementById("banner-ios-texto").hidden = true;
+    document.getElementById("banner-app-texto").hidden = false;
+    banner.setAttribute("aria-label", "Abrir en el navegador");
+    banner.hidden = false;
+  } else if (esIOS && !instalada() && !leer("banner-ios-cerrado")) banner.hidden = false;
   document.getElementById("cerrar-banner").addEventListener("click", () => {
     banner.hidden = true;
-    guardar("banner-ios-cerrado", "1");
+    guardar(enApp ? "banner-app-cerrado" : "banner-ios-cerrado", "1");
   });
 
   /* ------------------------------------------------------------------
@@ -606,12 +642,12 @@
     const campana = document.getElementById("campana");
     const TEXTO_CAMPANA = {
       "push-activar": "Activar avisos", "push-activos": "Avisos activados",
-      "push-ios": "Avisos desactivados", "push-bloqueados": "Avisos bloqueados",
+      "push-ios": "Avisos desactivados", "push-app": "Avisos desactivados", "push-bloqueados": "Avisos bloqueados",
     };
     let estadoActual = "";
     const ver = (id) => {
       estadoActual = id;
-      ["push-activar", "push-activos", "push-ios", "push-bloqueados"]
+      ["push-activar", "push-activos", "push-ios", "push-app", "push-bloqueados"]
         .forEach(x => document.getElementById(x).hidden = x !== id);
       campana.dataset.estado = id === "push-activos" ? "activos" : "inactivos";
       campana.title = TEXTO_CAMPANA[id];
@@ -641,6 +677,7 @@
 
     const admite = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
     // En iPhone los avisos solo funcionan con la web abierta desde el icono de la pantalla de inicio
+    if (enApp) { ver("push-app"); caja.hidden = false; return; }
     if (esIOS && !instalada()) { ver("push-ios"); caja.hidden = false; return; }
     if (!admite) return;               // navegador sin avisos: no se enseña la tarjeta
 
