@@ -10,6 +10,9 @@
       "lugar": "Estadio Riyadh Air Metropolitano",
       "url": "https://www.espn.com/soccer/match/_/gameId/401882784/real-betis-atletico-madrid",
       "fuente": "espn.com + esmadrid.com",
+      "ids": [
+        "espn:401882784"
+      ],
       "afluencia": {
         "nivel": 2,
         "texto": "Mucha gente",
@@ -29,6 +32,9 @@
       "lugar": "Estadio Riyadh Air Metropolitano",
       "url": "https://www.espn.com/soccer/match/_/gameId/401882776/valencia-atletico-madrid",
       "fuente": "espn.com + esmadrid.com",
+      "ids": [
+        "espn:401882776"
+      ],
       "afluencia": {
         "nivel": 2,
         "texto": "Mucha gente",
@@ -48,6 +54,9 @@
       "lugar": "Estadio Riyadh Air Metropolitano",
       "url": "https://www.espn.com/soccer/match/_/gameId/401882744/racing-santander-atletico-madrid",
       "fuente": "espn.com + esmadrid.com",
+      "ids": [
+        "espn:401882744"
+      ],
       "afluencia": {
         "nivel": 1,
         "texto": "Afluencia normal",
@@ -64,6 +73,9 @@
       "lugar": "Estadio Riyadh Air Metropolitano",
       "url": "https://www.espn.com/soccer/match/_/gameId/401882736/real-sociedad-atletico-madrid",
       "fuente": "espn.com + esmadrid.com",
+      "ids": [
+        "espn:401882736"
+      ],
       "afluencia": {
         "nivel": 2,
         "texto": "Mucha gente",
@@ -80,6 +92,9 @@
       "lugar": "Estadio Riyadh Air Metropolitano",
       "url": "https://www.espn.com/soccer/match/_/gameId/401915347/fenerbahce-atletico-madrid",
       "fuente": "espn.com + esmadrid.com",
+      "ids": [
+        "espn:401915347"
+      ],
       "afluencia": {
         "nivel": 2,
         "texto": "Mucha gente",
@@ -99,6 +114,9 @@
       "lugar": "Estadio Riyadh Air Metropolitano",
       "url": "https://www.espn.com/soccer/match/_/gameId/401882716/espanyol-atletico-madrid",
       "fuente": "espn.com + esmadrid.com",
+      "ids": [
+        "espn:401882716"
+      ],
       "afluencia": {
         "nivel": 1,
         "texto": "Afluencia normal",
@@ -115,6 +133,9 @@
       "lugar": "Estadio Riyadh Air Metropolitano",
       "url": "https://www.espn.com/soccer/match/_/gameId/401882684/elche-atletico-madrid",
       "fuente": "espn.com + esmadrid.com",
+      "ids": [
+        "espn:401882684"
+      ],
       "afluencia": {
         "nivel": 1,
         "texto": "Afluencia normal",
@@ -131,6 +152,9 @@
       "lugar": "Estadio Riyadh Air Metropolitano",
       "url": "https://www.espn.com/soccer/match/_/gameId/401882665/celta-vigo-atletico-madrid",
       "fuente": "espn.com + esmadrid.com",
+      "ids": [
+        "espn:401882665"
+      ],
       "afluencia": {
         "nivel": 1,
         "texto": "Afluencia normal",
@@ -147,6 +171,9 @@
       "lugar": "Estadio Riyadh Air Metropolitano",
       "url": "https://www.espn.com/soccer/match/_/gameId/401882646/getafe-atletico-madrid",
       "fuente": "espn.com",
+      "ids": [
+        "espn:401882646"
+      ],
       "afluencia": {
         "nivel": 1,
         "texto": "Afluencia normal",
@@ -163,6 +190,9 @@
       "lugar": "Estadio Riyadh Air Metropolitano",
       "url": "https://www.espn.com/soccer/match/_/gameId/401882625/levante-atletico-madrid",
       "fuente": "espn.com + esmadrid.com",
+      "ids": [
+        "espn:401882625"
+      ],
       "afluencia": {
         "nivel": 1,
         "texto": "Afluencia normal",
@@ -179,6 +209,9 @@
       "lugar": "Estadio Riyadh Air Metropolitano",
       "url": "https://www.espn.com/soccer/match/_/gameId/401882615/sevilla-atletico-madrid",
       "fuente": "espn.com + esmadrid.com",
+      "ids": [
+        "espn:401882615"
+      ],
       "afluencia": {
         "nivel": 2,
         "texto": "Mucha gente",
@@ -195,6 +228,9 @@
       "lugar": "Estadio Riyadh Air Metropolitano",
       "url": "https://www.espn.com/soccer/match/_/gameId/401882596/alaves-atletico-madrid",
       "fuente": "espn.com + esmadrid.com",
+      "ids": [
+        "espn:401882596"
+      ],
       "afluencia": {
         "nivel": 1,
         "texto": "Afluencia normal",
@@ -211,6 +247,9 @@
       "lugar": "Estadio Riyadh Air Metropolitano",
       "url": "https://www.espn.com/soccer/match/_/gameId/401882576/rayo-vallecano-atletico-madrid",
       "fuente": "espn.com + esmadrid.com",
+      "ids": [
+        "espn:401882576"
+      ],
       "afluencia": {
         "nivel": 1,
         "texto": "Afluencia normal",
@@ -227,6 +266,9 @@
       "lugar": "Estadio Riyadh Air Metropolitano",
       "url": "https://www.espn.com/soccer/match/_/gameId/401882565/athletic-club-atletico-madrid",
       "fuente": "espn.com + esmadrid.com",
+      "ids": [
+        "espn:401882565"
+      ],
       "afluencia": {
         "nivel": 2,
         "texto": "Mucha gente",
@@ -248,7 +290,8 @@
         "texto": "Lleno total",
         "motivo": "Final"
       },
-      "zona_complicada": null
+      "zona_complicada": null,
+      "no_visto": 1
     },
     {
       "fecha": "2027-06-24",
@@ -259,6 +302,9 @@
       "lugar": "Estadio Riyadh Air Metropolitano",
       "url": "https://www.livenation.es/event/karol-g-viajando-por-el-mundo-tropitour-madrid-tickets-edp1667674",
       "fuente": "livenation.es + esmadrid.com",
+      "ids": [
+        "livenation:https://www.livenation.es/event/karol-g-viajando-por-el-mundo-tropitour-madrid-tickets-edp1667674"
+      ],
       "afluencia": {
         "nivel": 3,
         "texto": "Lleno total",
@@ -278,6 +324,9 @@
       "lugar": "Estadio Riyadh Air Metropolitano",
       "url": "https://www.livenation.es/event/karol-g-viajando-por-el-mundo-tropitour-madrid-tickets-edp1667677",
       "fuente": "livenation.es",
+      "ids": [
+        "livenation:https://www.livenation.es/event/karol-g-viajando-por-el-mundo-tropitour-madrid-tickets-edp1667677"
+      ],
       "afluencia": {
         "nivel": 3,
         "texto": "Lleno total",
@@ -297,6 +346,9 @@
       "lugar": "Estadio Riyadh Air Metropolitano",
       "url": "https://www.livenation.es/event/karol-g-viajando-por-el-mundo-tropitour-madrid-tickets-edp1667966",
       "fuente": "livenation.es",
+      "ids": [
+        "livenation:https://www.livenation.es/event/karol-g-viajando-por-el-mundo-tropitour-madrid-tickets-edp1667966"
+      ],
       "afluencia": {
         "nivel": 3,
         "texto": "Lleno total",
@@ -316,6 +368,9 @@
       "lugar": "Estadio Riyadh Air Metropolitano",
       "url": "https://www.livenation.es/event/karol-g-viajando-por-el-mundo-tropitour-madrid-tickets-edp1667972",
       "fuente": "livenation.es",
+      "ids": [
+        "livenation:https://www.livenation.es/event/karol-g-viajando-por-el-mundo-tropitour-madrid-tickets-edp1667972"
+      ],
       "afluencia": {
         "nivel": 3,
         "texto": "Lleno total",
@@ -335,6 +390,9 @@
       "lugar": "Estadio Riyadh Air Metropolitano",
       "url": "https://www.livenation.es/event/estopa-gira-la-mkt-madrid-tickets-edp1712039",
       "fuente": "livenation.es",
+      "ids": [
+        "livenation:https://www.livenation.es/event/estopa-gira-la-mkt-madrid-tickets-edp1712039"
+      ],
       "afluencia": {
         "nivel": 3,
         "texto": "Lleno total",
@@ -354,6 +412,9 @@
       "lugar": "Estadio Riyadh Air Metropolitano",
       "url": "https://www.livenation.es/event/estopa-gira-la-mkt-madrid-tickets-edp1712022",
       "fuente": "livenation.es + esmadrid.com",
+      "ids": [
+        "livenation:https://www.livenation.es/event/estopa-gira-la-mkt-madrid-tickets-edp1712022"
+      ],
       "afluencia": {
         "nivel": 3,
         "texto": "Lleno total",
@@ -373,6 +434,9 @@
       "lugar": "Estadio Riyadh Air Metropolitano",
       "url": "https://www.livenation.es/event/harry-styles-together-together-madrid-tickets-edp1695848",
       "fuente": "livenation.es + esmadrid.com",
+      "ids": [
+        "livenation:https://www.livenation.es/event/harry-styles-together-together-madrid-tickets-edp1695848"
+      ],
       "afluencia": {
         "nivel": 3,
         "texto": "Lleno total",
@@ -392,6 +456,9 @@
       "lugar": "Estadio Riyadh Air Metropolitano",
       "url": "https://www.livenation.es/event/harry-styles-together-together-madrid-tickets-edp1695853",
       "fuente": "livenation.es",
+      "ids": [
+        "livenation:https://www.livenation.es/event/harry-styles-together-together-madrid-tickets-edp1695853"
+      ],
       "afluencia": {
         "nivel": 3,
         "texto": "Lleno total",
@@ -411,6 +478,9 @@
       "lugar": "Estadio Riyadh Air Metropolitano",
       "url": "https://www.livenation.es/event/harry-styles-together-together-madrid-tickets-edp1695857",
       "fuente": "livenation.es",
+      "ids": [
+        "livenation:https://www.livenation.es/event/harry-styles-together-together-madrid-tickets-edp1695857"
+      ],
       "afluencia": {
         "nivel": 3,
         "texto": "Lleno total",
