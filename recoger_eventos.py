@@ -600,8 +600,8 @@ def alarmas(ev, con_hora):
             + _alarma(ev["titulo"], "Hoy en el Metropolitano", mismo_dia))
 
 
-def generar_ics(eventos, hoy):
-    sello = hoy.replace("-", "") + "T000000Z"
+def generar_ics(eventos, actualizado):
+    sello = actualizado.replace("-", "") + "T000000Z"  # fecha del último cambio, no de hoy
     lineas = [
         "BEGIN:VCALENDAR", "VERSION:2.0",
         "PRODID:-//eventos-metropolitano//ES", "CALSCALE:GREGORIAN",
@@ -749,9 +749,12 @@ def main():
     hoy = date.today().isoformat()
 
     # Eventos guardados de ejecuciones anteriores (por si una web falla hoy)
-    anteriores = []
+    previo = {}
     if ARCHIVO_SALIDA.exists():
-        anteriores = json.loads(ARCHIVO_SALIDA.read_text(encoding="utf-8")).get("eventos", [])
+        previo = json.loads(ARCHIVO_SALIDA.read_text(encoding="utf-8"))
+    anteriores = previo.get("eventos", [])
+    # Copia exacta de cómo estaban, para saber al final si ha cambiado algo
+    eventos_antes = json.dumps(anteriores, ensure_ascii=False, sort_keys=True)
 
     resultados = {
         "esmadrid.com": recoger_esmadrid(),
@@ -785,10 +788,18 @@ def main():
     for ev in eventos:
         completar_estimaciones(ev)
 
-    salida = {"actualizado": hoy, "eventos": eventos}
+    # "actualizado" es el día en que cambiaron los eventos por última vez. Si hoy no ha
+    # cambiado nada, se deja la fecha anterior: así los archivos quedan idénticos y el robot
+    # no hace un commit solo por la fecha. (La web muestra el día de la última comprobación:
+    # el robot lo pone al publicarla, sin guardarlo en el repositorio.)
+    sin_cambios = previo.get("actualizado") and json.dumps(eventos, ensure_ascii=False, sort_keys=True) == eventos_antes
+    actualizado = previo["actualizado"] if sin_cambios else hoy
+
+    salida = {"actualizado": actualizado, "eventos": eventos}
     ARCHIVO_SALIDA.write_text(json.dumps(salida, ensure_ascii=False, indent=2), encoding="utf-8")
-    ARCHIVO_CALENDARIO.write_bytes(generar_ics(eventos, hoy).encode("utf-8"))
-    print(f"\nGuardados {len(eventos)} eventos en {ARCHIVO_SALIDA.name} y {ARCHIVO_CALENDARIO.name}")
+    ARCHIVO_CALENDARIO.write_bytes(generar_ics(eventos, actualizado).encode("utf-8"))
+    print(f"\nGuardados {len(eventos)} eventos en {ARCHIVO_SALIDA.name} y {ARCHIVO_CALENDARIO.name}"
+          + (" (sin cambios desde el " + actualizado + ")" if sin_cambios else ""))
 
 
 if __name__ == "__main__":

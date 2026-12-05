@@ -83,6 +83,10 @@ jobs:
           cp -r index.html privacidad.html contacto.html 404.html manifest.json sw.js iconos \
                 eventos.json eventos.ics favicon.svg favicon.ico favicon-96.png apple-touch-icon.png compartir.png \
                 robots.txt sitemap.xml web/
+          # La web muestra "actualizado el…" con el día de esta comprobación. En el repositorio
+          # eventos.json guarda el día del último cambio (así no hay un commit diario solo por
+          # la fecha); aquí, en la copia que se publica, se pone el de hoy (hora de Madrid).
+          python -c 'import json, datetime, zoneinfo; r = "web/eventos.json"; d = json.load(open(r, encoding="utf-8")); d["actualizado"] = datetime.datetime.now(zoneinfo.ZoneInfo("Europe/Madrid")).date().isoformat(); json.dump(d, open(r, "w", encoding="utf-8"), ensure_ascii=False, indent=2)'
           # config.json: datos públicos que lee la web (nunca secretos)
           python -c 'import json, os; print(json.dumps({"push_api": os.environ["PUSH_API"], "vapid": os.environ["VAPID_PUBLIC_KEY"]}))' > web/config.json
 

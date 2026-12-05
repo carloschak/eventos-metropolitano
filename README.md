@@ -7,7 +7,7 @@ Recoge los próximos partidos y conciertos del estadio y los muestra en una pág
 | Archivo | Qué es |
 |---|---|
 | `recoger_eventos.py` | El script que lee las webs y crea `eventos.json` |
-| `eventos.json` | Los eventos guardados (se regenera cada vez) |
+| `eventos.json` | Los eventos guardados (se regenera cada vez; `actualizado` es el día del último cambio) |
 | `eventos.ics` | Los mismos eventos en formato calendario (Google, Apple, Outlook) |
 | `estado_fuentes.json` | Qué webs llevan varias ejecuciones sin dar eventos (lo escribe el robot; vacío = todo bien) |
 | `vigilar_fuentes.py` | Abre una issue en GitHub si una web deja de dar eventos, y la cierra cuando vuelve |
@@ -111,6 +111,11 @@ mira en `avisos_enviados.txt` si ya ha avisado ese día y, si no, avisa. Así, s
 de las 10:00, los avisos salen en la siguiente (como mucho, unas 3 horas después).
 
 Al subir cambios de código, el robot actualiza la web pero **no** envía avisos.
+
+El robot **solo hace commit cuando cambian los eventos** (una hora confirmada, un evento nuevo…).
+En `eventos.json`, `actualizado` es el día del último cambio; la web publicada muestra en su
+lugar el día de la última comprobación, que el robot pone al publicar sin guardarlo en el
+repositorio. Así el historial no se llena de commits que solo cambian la fecha.
 
 - **Ver si ha funcionado**: pestaña **Actions** del repositorio. Verde = bien, rojo = error.
 - **Actualizar ahora mismo**: Actions → "Actualizar eventos y publicar web" → **Run workflow**
