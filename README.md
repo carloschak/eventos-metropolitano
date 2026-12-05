@@ -55,10 +55,15 @@ Abre una terminal en esta carpeta.
 El script lee tres fuentes y las junta. Si una falla, se usan las demás (y si fallan
 todas, se conservan los eventos que ya estaban guardados).
 
-- **esmadrid.com** (web oficial de turismo de Madrid): busca "metropolitano" en su agenda,
-  abre cada resultado y lee los datos estructurados de la página (título, fechas, lugar),
-  la hora del apartado "Horarios" y el tipo del apartado "Tipo". Es la única fuente de
-  eventos que no son del Atlético ni conciertos (p. ej. la final de la Champions).
+- **esmadrid.com** (web oficial de turismo de Madrid; desde diciembre de 2026 redirige a
+  **madridcitytourism.com**): su buscador ya no se puede leer sin navegador, así que se usa
+  el **sitemap** (la lista de páginas que la web da a Google) y se abren las fichas de
+  `/agenda/` cuya dirección dice "metropolitano". De cada una se leen los datos
+  estructurados (título, lugar), los días del apartado "Cuándo" (más fiable que los datos
+  estructurados, que a veces van un día desfasados), la hora de "Horarios" y el tipo de sus
+  subcategorías. Es la única fuente de eventos que no son del Atlético ni conciertos (p. ej.
+  la final de la Champions). Si un evento nuevo no lleva "metropolitano" en su dirección, no
+  se encontrará por esta vía (los partidos y conciertos sí llegan por ESPN y Live Nation).
 - **ESPN** (API pública de calendarios, sin clave): partidos del Atlético en LaLiga,
   Champions, Europa League, Conference, Copa del Rey y Supercopa; se queda con los que se
   juegan en el Metropolitano. Da la **hora oficial** en cuanto se confirma; mientras no lo
