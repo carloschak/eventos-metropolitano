@@ -692,7 +692,10 @@ def main():
         "livenation.es": recoger_livenation(),
     }
     actualizar_estado_fuentes(resultados, datetime.now(MADRID).strftime("%Y-%m-%d %H:%M"))
-    completas = {f for f, (_, completa) in resultados.items() if completa}
+    # Solo sirven para borrar eventos las webs leídas enteras y que han dado algo: una web
+    # que de repente no da ningún evento probablemente ha cambiado de diseño, no es que
+    # se hayan cancelado todos (para eso está el aviso de vigilar_fuentes.py).
+    completas = {f for f, (eventos, completa) in resultados.items() if completa and eventos}
 
     recientes = combinar([eventos for eventos, _ in resultados.values()])
     if not recientes:
