@@ -80,10 +80,12 @@ def borrar_suscripciones(cfg, sesion, endpoints):
     r.raise_for_status()
 
 
-def enviar(eventos_manana, eventos_hoy, web, prueba=False, ejemplo=None, sesion=None):
+def enviar(eventos_manana, eventos_hoy, web, prueba=False, ejemplo=None, sesion=None, al_empezar=None):
     """Envía los avisos push: el del día antes para eventos_manana y el del mismo día para eventos_hoy.
     Con prueba=True envía además los dos avisos de ejemplo con el evento 'ejemplo'. Devuelve un resumen; lanza un error si algún envío falla
-    por un motivo distinto de 'la suscripción ya no existe'."""
+    por un motivo distinto de 'la suscripción ya no existe'.
+    al_empezar (opcional) se llama justo antes de empezar a enviar, o si no hay nada que enviar hoy;
+    no se llama si falta la configuración o no se puede leer la lista de suscriptores."""
     cfg = configuracion()
     if not cfg:
         print("Push: no configurado, se omite.")
@@ -93,12 +95,16 @@ def enviar(eventos_manana, eventos_hoy, web, prueba=False, ejemplo=None, sesion=
         mensajes = [mensaje(ejemplo, web, "manana", prueba=True), mensaje(ejemplo, web, "hoy", prueba=True)] + mensajes
     if not mensajes:
         print("Push: no hay eventos ni hoy ni mañana.")
+        if al_empezar:
+            al_empezar()
         return None
 
     from pywebpush import WebPushException, webpush
 
     sesion = sesion or requests.Session()
     suscripciones = listar_suscripciones(cfg, sesion)
+    if al_empezar:
+        al_empezar()
     print(f"Push: {len(mensajes)} aviso(s) para {len(suscripciones)} suscriptor(es).")
     # Contacto para los servicios de push: un mailto: o el origen de la web (sin ruta)
     asunto = (os.environ.get("VAPID_SUBJECT") or "").strip() or "https://" + urlsplit(web).netloc

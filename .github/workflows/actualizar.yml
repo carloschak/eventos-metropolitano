@@ -1,17 +1,19 @@
 # Robot que actualiza los eventos y publica la web.
 # Se ejecuta: cada 3 horas, cuando se sube un cambio, o a mano desde la pestaña "Actions".
-# Los avisos al móvil solo se envían en la ejecución de las 10:00 (hora de Madrid)
-# y al lanzarlo a mano.
+# Los avisos al móvil se envían una vez al día: en la primera ejecución programada a partir
+# de las 10:00 (hora de Madrid) que aún no los haya enviado, o al lanzarlo a mano.
 name: Actualizar eventos y publicar web
 
 on:
   # GitHub usa hora UTC y no cambia al horario de verano. Las 10:00 de Madrid son
-  # las 09:00 UTC en invierno y las 08:00 UTC en verano: se programan las dos y el
-  # paso "comprobar" decide cuál de ellas envía los avisos (la otra solo actualiza).
+  # las 09:00 UTC en invierno y las 08:00 UTC en verano: se programan las dos.
+  # GitHub suele retrasar estas ejecuciones (a veces más de una hora) y alguna vez se
+  # las salta; por eso avisar.py comprueba en cada ejecución si ya se ha avisado hoy,
+  # y si no, avisa en la siguiente actualización.
   schedule:
-    - cron: "0 8 * * *"      # 10:00 en Madrid en verano (con avisos)
-    - cron: "0 9 * * *"      # 10:00 en Madrid en invierno (con avisos)
-    - cron: "30 */3 * * *"   # cada 3 horas, solo actualizar (00:30, 03:30… UTC)
+    - cron: "0 8 * * *"      # 10:00 en Madrid en verano
+    - cron: "0 9 * * *"      # 10:00 en Madrid en invierno
+    - cron: "30 */3 * * *"   # cada 3 horas (00:30, 03:30… UTC)
   push:
     branches: [main]
   workflow_dispatch:       # permite lanzarlo a mano con un botón
@@ -22,7 +24,7 @@ on:
         default: false
 
 permissions:
-  contents: write   # para guardar el eventos.json nuevo
+  contents: write   # para guardar el eventos.json nuevo y la fecha de los avisos
   pages: write      # para publicar la web
   id-token: write
 
@@ -31,27 +33,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # Decide si en esta ejecución se envían los avisos al móvil
-  hora:
-    runs-on: ubuntu-latest
-    outputs:
-      avisar: ${{ steps.comprobar.outputs.avisar }}
-    steps:
-      - id: comprobar
-        run: |
-          desfase=$(TZ=Europe/Madrid date +%z)   # +0100 en invierno, +0200 en verano
-          programa="${{ github.event.schedule }}"
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] \
-             || { [ "$programa" = "0 9 * * *" ] && [ "$desfase" = "+0100" ]; } \
-             || { [ "$programa" = "0 8 * * *" ] && [ "$desfase" = "+0200" ]; }; then
-            echo "avisar=si" >> "$GITHUB_OUTPUT"
-          else
-            echo "Solo se actualizan los eventos; los avisos van en la ejecución de las 10:00."
-            echo "avisar=no" >> "$GITHUB_OUTPUT"
-          fi
-
   actualizar:
-    needs: hora
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -112,14 +94,29 @@ jobs:
       # Va al final: si falla el envío, la web ya está publicada igualmente.
       # Se envía aunque falle la publicación de la web (GitHub Pages falla a veces),
       # siempre que se hayan podido recoger los eventos.
-      # Solo una vez al día (10:00) o a mano: si no, el recordatorio de "mañana"
-      # se repetiría en cada actualización.
+      # Al subir cambios de código (push) no se avisa. En las ejecuciones programadas,
+      # avisar.py solo envía si son las 10:00 o más y aún no se ha avisado hoy.
       - name: Enviar avisos
-        if: ${{ !cancelled() && steps.recoger.outcome == 'success' && needs.hora.outputs.avisar == 'si' }}
+        id: avisos
+        if: ${{ !cancelled() && steps.recoger.outcome == 'success' && github.event_name != 'push' }}
         env:
           PUSH_API: ${{ vars.PUSH_API }}
           PUSH_ADMIN_TOKEN: ${{ secrets.PUSH_ADMIN_TOKEN }}
           VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
           VAPID_SUBJECT: ${{ vars.VAPID_SUBJECT }}
           WEB_URL: ${{ steps.publicar.outputs.page_url || steps.publicar2.outputs.page_url }}
-        run: python avisar.py ${{ inputs.prueba && '--prueba' || '' }}
+        run: python avisar.py ${{ github.event_name == 'schedule' && '--automatico' || '' }} ${{ inputs.prueba && '--prueba' || '' }}
+
+      # Guarda la fecha del último envío (aunque haya fallado algún aviso suelto),
+      # para no repetir los avisos en la siguiente actualización del mismo día.
+      - name: Guardar la fecha de los avisos
+        if: ${{ !cancelled() && steps.avisos.outcome != 'skipped' }}
+        run: |
+          git add avisos_enviados.txt 2>/dev/null || true
+          if ! git diff --staged --quiet; then
+            git commit -m "Avisos enviados"
+            for i in 1 2 3; do
+              git pull --rebase && git push && break
+              sleep 10
+            done
+          fi
