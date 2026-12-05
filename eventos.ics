@@ -28,7 +28,7 @@ UID:8c715b08c6006d80afe74ea267aa32ae@eventos-metropolitano
 DTSTAMP:20261205T000000Z
 DTSTART;TZID=Europe/Madrid:20261206T210000
 DTEND;TZID=Europe/Madrid:20261206T230000
-SUMMARY:Atlético de Madrid - Real Betis (LaLiga)
+SUMMARY:Atlético de Madrid - Real Betis (LALIGA EA SPORTS)
 LOCATION:Estadio Riyadh Air Metropolitano
 DESCRIPTION:Hora: 21:00 h\nAfluencia estimada: Mucha gente (Rival con much
  a afición). Zona complicada aprox. de 18:30 a 23:45.
@@ -36,13 +36,13 @@ CATEGORIES:Partido
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Mañana en el Metropolitano: Atlético de Madrid - Real Betis 
- (LaLiga)
+ (LALIGA EA SPORTS)
 TRIGGER:-PT1440M
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoy en el Metropolitano: Atlético de Madrid - Real Betis (LaL
- iga)
+DESCRIPTION:Hoy en el Metropolitano: Atlético de Madrid - Real Betis (LAL
+ IGA EA SPORTS)
 TRIGGER:-PT180M
 END:VALARM
 END:VEVENT
@@ -51,21 +51,21 @@ UID:e16dccccadbe3127c00446c4ca7276d0@eventos-metropolitano
 DTSTAMP:20261205T000000Z
 DTSTART;TZID=Europe/Madrid:20261213T140000
 DTEND;TZID=Europe/Madrid:20261213T160000
-SUMMARY:Atlético de Madrid - Valencia (LaLiga)
+SUMMARY:Atlético de Madrid - Valencia CF (LaLiga)
 LOCATION:Estadio Riyadh Air Metropolitano
 DESCRIPTION:Hora: 14:00 h\nAfluencia estimada: Mucha gente (Rival con much
  a afición). Zona complicada aprox. de 11:30 a 16:45.
 CATEGORIES:Partido
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Mañana en el Metropolitano: Atlético de Madrid - Valencia (L
- aLiga)
+DESCRIPTION:Mañana en el Metropolitano: Atlético de Madrid - Valencia CF
+  (LaLiga)
 TRIGGER:-PT1440M
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoy en el Metropolitano: Atlético de Madrid - Valencia (LaLig
- a)
+DESCRIPTION:Hoy en el Metropolitano: Atlético de Madrid - Valencia CF (La
+ Liga)
 TRIGGER:-PT180M
 END:VALARM
 END:VEVENT
@@ -74,21 +74,21 @@ UID:616cb6c714238ca13c3cdc605919c612@eventos-metropolitano
 DTSTAMP:20261205T000000Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
-SUMMARY:Atlético de Madrid - Racing Santander (LaLiga)
+SUMMARY:Atlético de Madrid - R. Racing Club (LALIGA EA SPORTS)
 LOCATION:Estadio Riyadh Air Metropolitano
 DESCRIPTION:Hora por confirmar\nAfluencia estimada: Afluencia normal (Part
  ido de liga habitual). Franja complicada: cuando se confirme la hora.
 CATEGORIES:Partido
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Mañana en el Metropolitano: Atlético de Madrid - Racing Sant
- ander (LaLiga)
+DESCRIPTION:Mañana en el Metropolitano: Atlético de Madrid - R. Racing C
+ lub (LALIGA EA SPORTS)
 TRIGGER:-PT840M
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoy en el Metropolitano: Atlético de Madrid - Racing Santande
- r (LaLiga)
+DESCRIPTION:Hoy en el Metropolitano: Atlético de Madrid - R. Racing Club 
+ (LALIGA EA SPORTS)
 TRIGGER:PT600M
 END:VALARM
 END:VEVENT
@@ -97,7 +97,7 @@ UID:4cccfac7d0875bb3e8ee6deb907310b9@eventos-metropolitano
 DTSTAMP:20261205T000000Z
 DTSTART;VALUE=DATE:20270117
 DTEND;VALUE=DATE:20270118
-SUMMARY:Atlético de Madrid - Real Sociedad (LaLiga)
+SUMMARY:Atlético de Madrid - Real Sociedad (LALIGA EA SPORTS)
 LOCATION:Estadio Riyadh Air Metropolitano
 DESCRIPTION:Hora por confirmar\nAfluencia estimada: Mucha gente (Rival con
   mucha afición). Franja complicada: cuando se confirme la hora.
@@ -105,13 +105,13 @@ CATEGORIES:Partido
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Mañana en el Metropolitano: Atlético de Madrid - Real Socied
- ad (LaLiga)
+ ad (LALIGA EA SPORTS)
 TRIGGER:-PT840M
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Hoy en el Metropolitano: Atlético de Madrid - Real Sociedad (
- LaLiga)
+ LALIGA EA SPORTS)
 TRIGGER:PT600M
 END:VALARM
 END:VEVENT
@@ -120,21 +120,22 @@ UID:0424db2cc37634d44afe83b038b1683a@eventos-metropolitano
 DTSTAMP:20261205T000000Z
 DTSTART;TZID=Europe/Madrid:20270127T210000
 DTEND;TZID=Europe/Madrid:20270127T230000
-SUMMARY:Atlético de Madrid - Fenerbahce (UEFA Champions League)
+SUMMARY:Atlético de Madrid - Fenerbahçe SK (UEFA Champions League. Fase 
+ Liga. Jornada 8)
 LOCATION:Estadio Riyadh Air Metropolitano
 DESCRIPTION:Hora: 21:00 h\nAfluencia estimada: Mucha gente (Partido de Cha
  mpions League). Zona complicada aprox. de 18:30 a 23:45.
 CATEGORIES:Partido
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Mañana en el Metropolitano: Atlético de Madrid - Fenerbahce 
- (UEFA Champions League)
+DESCRIPTION:Mañana en el Metropolitano: Atlético de Madrid - Fenerbahçe
+  SK (UEFA Champions League. Fase Liga. Jornada 8)
 TRIGGER:-PT1440M
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoy en el Metropolitano: Atlético de Madrid - Fenerbahce (UEF
- A Champions League)
+DESCRIPTION:Hoy en el Metropolitano: Atlético de Madrid - Fenerbahçe SK 
+ (UEFA Champions League. Fase Liga. Jornada 8)
 TRIGGER:-PT180M
 END:VALARM
 END:VEVENT
@@ -143,21 +144,21 @@ UID:9b04344e5b154571721b87ad3facf1f9@eventos-metropolitano
 DTSTAMP:20261205T000000Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
-SUMMARY:Atlético de Madrid - Espanyol (LaLiga)
+SUMMARY:Atlético de Madrid - RCD Espanyol (LALIGA EA SPORTS)
 LOCATION:Estadio Riyadh Air Metropolitano
 DESCRIPTION:Hora por confirmar\nAfluencia estimada: Afluencia normal (Part
  ido de liga habitual). Franja complicada: cuando se confirme la hora.
 CATEGORIES:Partido
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Mañana en el Metropolitano: Atlético de Madrid - Espanyol (L
- aLiga)
+DESCRIPTION:Mañana en el Metropolitano: Atlético de Madrid - RCD Espanyo
+ l (LALIGA EA SPORTS)
 TRIGGER:-PT840M
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoy en el Metropolitano: Atlético de Madrid - Espanyol (LaLig
- a)
+DESCRIPTION:Hoy en el Metropolitano: Atlético de Madrid - RCD Espanyol (L
+ ALIGA EA SPORTS)
 TRIGGER:PT600M
 END:VALARM
 END:VEVENT
@@ -166,20 +167,21 @@ UID:bad602c1ec859219af051d5468d5b4b6@eventos-metropolitano
 DTSTAMP:20261205T000000Z
 DTSTART;VALUE=DATE:20270221
 DTEND;VALUE=DATE:20270222
-SUMMARY:Atlético de Madrid - Elche (LaLiga)
+SUMMARY:Atlético de Madrid - Elche CF (LALIGA EA SPORTS)
 LOCATION:Estadio Riyadh Air Metropolitano
 DESCRIPTION:Hora por confirmar\nAfluencia estimada: Afluencia normal (Part
  ido de liga habitual). Franja complicada: cuando se confirme la hora.
 CATEGORIES:Partido
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Mañana en el Metropolitano: Atlético de Madrid - Elche (LaLi
- ga)
+DESCRIPTION:Mañana en el Metropolitano: Atlético de Madrid - Elche CF (L
+ ALIGA EA SPORTS)
 TRIGGER:-PT840M
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoy en el Metropolitano: Atlético de Madrid - Elche (LaLiga)
+DESCRIPTION:Hoy en el Metropolitano: Atlético de Madrid - Elche CF (LALIG
+ A EA SPORTS)
 TRIGGER:PT600M
 END:VALARM
 END:VEVENT
@@ -188,21 +190,21 @@ UID:b57b01c4c4347529c1877babbcf35c1d@eventos-metropolitano
 DTSTAMP:20261205T000000Z
 DTSTART;VALUE=DATE:20270307
 DTEND;VALUE=DATE:20270308
-SUMMARY:Atlético de Madrid - Celta Vigo (LaLiga)
+SUMMARY:Atlético de Madrid - RC Celta de Vigo (LaLiga)
 LOCATION:Estadio Riyadh Air Metropolitano
 DESCRIPTION:Hora por confirmar\nAfluencia estimada: Afluencia normal (Part
  ido de liga habitual). Franja complicada: cuando se confirme la hora.
 CATEGORIES:Partido
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Mañana en el Metropolitano: Atlético de Madrid - Celta Vigo 
- (LaLiga)
+DESCRIPTION:Mañana en el Metropolitano: Atlético de Madrid - RC Celta de
+  Vigo (LaLiga)
 TRIGGER:-PT840M
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoy en el Metropolitano: Atlético de Madrid - Celta Vigo (LaL
- iga)
+DESCRIPTION:Hoy en el Metropolitano: Atlético de Madrid - RC Celta de Vig
+ o (LaLiga)
 TRIGGER:PT600M
 END:VALARM
 END:VEVENT
@@ -233,21 +235,21 @@ UID:56440deb20d313774ab389ba26e97b63@eventos-metropolitano
 DTSTAMP:20261205T000000Z
 DTSTART;VALUE=DATE:20270411
 DTEND;VALUE=DATE:20270412
-SUMMARY:Atlético de Madrid - Levante (LaLiga)
+SUMMARY:Atlético de Madrid - Levante UD (LALIGA EA SPORTS)
 LOCATION:Estadio Riyadh Air Metropolitano
 DESCRIPTION:Hora por confirmar\nAfluencia estimada: Afluencia normal (Part
  ido de liga habitual). Franja complicada: cuando se confirme la hora.
 CATEGORIES:Partido
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Mañana en el Metropolitano: Atlético de Madrid - Levante (La
- Liga)
+DESCRIPTION:Mañana en el Metropolitano: Atlético de Madrid - Levante UD 
+ (LALIGA EA SPORTS)
 TRIGGER:-PT840M
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoy en el Metropolitano: Atlético de Madrid - Levante (LaLiga
- )
+DESCRIPTION:Hoy en el Metropolitano: Atlético de Madrid - Levante UD (LAL
+ IGA EA SPORTS)
 TRIGGER:PT600M
 END:VALARM
 END:VEVENT
@@ -256,21 +258,21 @@ UID:8ca117ead217a89ebe9eab415d3e58e9@eventos-metropolitano
 DTSTAMP:20261205T000000Z
 DTSTART;VALUE=DATE:20270418
 DTEND;VALUE=DATE:20270419
-SUMMARY:Atlético de Madrid - Sevilla (LaLiga)
+SUMMARY:Atlético de Madrid - Sevilla FC (LALIGA EA SPORTS)
 LOCATION:Estadio Riyadh Air Metropolitano
 DESCRIPTION:Hora por confirmar\nAfluencia estimada: Mucha gente (Rival con
   mucha afición). Franja complicada: cuando se confirme la hora.
 CATEGORIES:Partido
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Mañana en el Metropolitano: Atlético de Madrid - Sevilla (La
- Liga)
+DESCRIPTION:Mañana en el Metropolitano: Atlético de Madrid - Sevilla FC 
+ (LALIGA EA SPORTS)
 TRIGGER:-PT840M
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoy en el Metropolitano: Atlético de Madrid - Sevilla (LaLiga
- )
+DESCRIPTION:Hoy en el Metropolitano: Atlético de Madrid - Sevilla FC (LAL
+ IGA EA SPORTS)
 TRIGGER:PT600M
 END:VALARM
 END:VEVENT
@@ -279,21 +281,21 @@ UID:a29ea75be265e42292f9fdaa73bd1835@eventos-metropolitano
 DTSTAMP:20261205T000000Z
 DTSTART;VALUE=DATE:20270502
 DTEND;VALUE=DATE:20270503
-SUMMARY:Atlético de Madrid - Alavés (LaLiga)
+SUMMARY:Atlético de Madrid - Deportivo Alavés (LALIGA EA SPORTS)
 LOCATION:Estadio Riyadh Air Metropolitano
 DESCRIPTION:Hora por confirmar\nAfluencia estimada: Afluencia normal (Part
  ido de liga habitual). Franja complicada: cuando se confirme la hora.
 CATEGORIES:Partido
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Mañana en el Metropolitano: Atlético de Madrid - Alavés (La
- Liga)
+DESCRIPTION:Mañana en el Metropolitano: Atlético de Madrid - Deportivo A
+ lavés (LALIGA EA SPORTS)
 TRIGGER:-PT840M
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoy en el Metropolitano: Atlético de Madrid - Alavés (LaLiga
- )
+DESCRIPTION:Hoy en el Metropolitano: Atlético de Madrid - Deportivo Alav
+ és (LALIGA EA SPORTS)
 TRIGGER:PT600M
 END:VALARM
 END:VEVENT
@@ -302,7 +304,7 @@ UID:f6e9ac883e276dd04a3f3a54ba6e8274@eventos-metropolitano
 DTSTAMP:20261205T000000Z
 DTSTART;VALUE=DATE:20270516
 DTEND;VALUE=DATE:20270517
-SUMMARY:Atlético de Madrid - Rayo Vallecano (LaLiga)
+SUMMARY:Atlético de Madrid - Rayo Vallecano (LALIGA EA SPORTS)
 LOCATION:Estadio Riyadh Air Metropolitano
 DESCRIPTION:Hora por confirmar\nAfluencia estimada: Afluencia normal (Part
  ido de liga habitual). Franja complicada: cuando se confirme la hora.
@@ -310,13 +312,13 @@ CATEGORIES:Partido
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Mañana en el Metropolitano: Atlético de Madrid - Rayo Vallec
- ano (LaLiga)
+ ano (LALIGA EA SPORTS)
 TRIGGER:-PT840M
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Hoy en el Metropolitano: Atlético de Madrid - Rayo Vallecano 
- (LaLiga)
+ (LALIGA EA SPORTS)
 TRIGGER:PT600M
 END:VALARM
 END:VEVENT
@@ -325,7 +327,7 @@ UID:256cc145d293d96885ffd02a1984ff75@eventos-metropolitano
 DTSTAMP:20261205T000000Z
 DTSTART;VALUE=DATE:20270523
 DTEND;VALUE=DATE:20270524
-SUMMARY:Atlético de Madrid - Athletic Club (LaLiga)
+SUMMARY:Atlético de Madrid - Athletic Club Bilbao (LALIGA EA SPORTS)
 LOCATION:Estadio Riyadh Air Metropolitano
 DESCRIPTION:Hora por confirmar\nAfluencia estimada: Mucha gente (Rival con
   mucha afición). Franja complicada: cuando se confirme la hora.
@@ -333,13 +335,13 @@ CATEGORIES:Partido
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Mañana en el Metropolitano: Atlético de Madrid - Athletic Cl
- ub (LaLiga)
+ ub Bilbao (LALIGA EA SPORTS)
 TRIGGER:-PT840M
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hoy en el Metropolitano: Atlético de Madrid - Athletic Club (
- LaLiga)
+DESCRIPTION:Hoy en el Metropolitano: Atlético de Madrid - Athletic Club B
+ ilbao (LALIGA EA SPORTS)
 TRIGGER:PT600M
 END:VALARM
 END:VEVENT
