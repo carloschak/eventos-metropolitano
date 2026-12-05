@@ -259,7 +259,8 @@
     .banner-ios b { display: block; font-size: 15px; }
     .banner-ios p { margin: 2px 0 0; font-size: 14px; color: var(--secundario); line-height: 1.4; }
     .banner-ios p strong { color: var(--texto); font-weight: 600; }
-    .banner-ios .compartir { width: 16px; height: 16px; vertical-align: -2px; fill: none; stroke: var(--acento); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    /* Icono de "Compartir" de Safari (banner de iPhone y aviso del recuadro de avisos) */
+    svg.compartir { display: inline-block; width: 16px; height: 16px; vertical-align: -2px; fill: none; stroke: var(--acento); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .banner-ios button { font: inherit; font-size: 22px; line-height: 1; color: var(--secundario); background: none; border: 0; padding: 0 2px; cursor: pointer; }
     @media (prefers-reduced-motion: reduce) {
       * { transition: none !important; }
@@ -315,7 +316,7 @@
     </div>
     <!-- Estado 3: iPhone sin instalar (Apple solo permite avisos desde la pantalla de inicio) -->
     <p id="push-ios" class="aviso-push" hidden>Para recibir avisos en iPhone, primero añade esta web a la pantalla de inicio
-      (botón <strong>Compartir</strong> → <strong>Añadir a pantalla de inicio</strong>) y ábrela desde su icono.</p>
+      (botón <svg class="compartir" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M6 11H5v10h14V11h-1"/></svg> <strong>Compartir</strong> → <strong>Añadir a pantalla de inicio</strong>) y ábrela desde su icono.</p>
     <!-- Estado 5: abierta dentro de Instagram, Facebook, TikTok… (esos navegadores no admiten avisos) -->
     <p id="push-app" class="aviso-push" hidden>Estás viendo la web dentro de otra app y desde aquí no se pueden activar
       los avisos. Pulsa el menú <strong>⋯</strong> y elige <strong>Abrir en el navegador</strong> (Safari o Chrome).</p>
@@ -357,7 +358,7 @@
   <img src="apple-touch-icon.png" alt="">
   <div>
     <b id="banner-titulo">Instala la app</b>
-    <p id="banner-ios-texto">Pulsa <svg class="compartir" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M6 11H5v10h14V11h-1"/></svg>
+    <p id="banner-ios-texto">Pulsa <svg class="compartir" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M6 11H5v10h14V11h-1"/></svg>
       <strong>Compartir</strong> y luego <strong>Añadir a pantalla de inicio</strong>. Así podrás recibir avisos.
       Si la has abierto desde WhatsApp u otra app, ábrela antes en <strong>Safari</strong>.</p>
     <p id="banner-app-texto" hidden>Pulsa el menú <strong>⋯</strong> y elige <strong>Abrir en el navegador</strong>.

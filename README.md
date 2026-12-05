@@ -10,6 +10,7 @@ Recoge los próximos partidos y conciertos del estadio y los muestra en una pág
 | `eventos.json` | Los eventos guardados (se regenera cada vez) |
 | `eventos.ics` | Los mismos eventos en formato calendario (Google, Apple, Outlook) |
 | `avisar.py` | Elige los eventos de hoy y de mañana y manda los avisos al móvil |
+| `avisos_enviados.txt` | Fecha del último día en que se mandaron los avisos (la escribe el robot; evita repetirlos) |
 | `index.html` | La página que muestra los eventos |
 | `manifest.json`, `sw.js`, `iconos/` | Lo que convierte la web en una app instalable (PWA) |
 | `privacidad.html` | Política de privacidad (enlazada al pie de la página) |
@@ -84,18 +85,22 @@ todas, se conservan los eventos que ya estaban guardados).
 
 El archivo `.github/workflows/actualizar.yml` le dice a GitHub que, **cada 3 horas**, ejecute
 el script, guarde el `eventos.json` nuevo y vuelva a publicar la web en GitHub Pages.
-Los **avisos al móvil** solo se envían una vez al día, **a las 10:00 (hora de Madrid,
-también en verano)**. GitHub puede retrasar unos minutos las tareas programadas.
+Los **avisos al móvil** se envían una vez al día, **a partir de las 10:00 (hora de Madrid,
+también en verano)**. GitHub suele retrasar las tareas programadas (a veces más de una hora)
+y alguna vez se las salta: por eso el robot, en cada actualización entre las 10:00 y las 22:00,
+mira en `avisos_enviados.txt` si ya ha avisado ese día y, si no, avisa. Así, si falla la
+de las 10:00, los avisos salen en la siguiente (como mucho, unas 3 horas después).
 
 Al subir cambios de código, el robot actualiza la web pero **no** envía avisos.
 
 - **Ver si ha funcionado**: pestaña **Actions** del repositorio. Verde = bien, rojo = error.
 - **Actualizar ahora mismo**: Actions → "Actualizar eventos y publicar web" → **Run workflow**
-  (esto también envía los avisos del día).
+  (esto también envía los avisos del día, aunque ya se hayan enviado; después no se repiten
+  automáticamente ese día).
 - **Cambiar la frecuencia**: la línea `cron: "30 */3 * * *"` (cada 3 horas, en hora UTC).
 - **Cambiar la hora de los avisos**: hay dos líneas `cron` (van en hora UTC, sin horario de
   verano): `0 8` es las 10:00 de Madrid en verano y `0 9` en invierno. Si las cambias,
-  cambia también esas mismas horas en el paso "comprobar" del archivo.
+  cambia también `HORA_DESDE` en `avisar.py`.
 
 ## Calendario
 
