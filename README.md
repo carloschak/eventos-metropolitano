@@ -9,6 +9,8 @@ Recoge los próximos partidos y conciertos del estadio y los muestra en una pág
 | `recoger_eventos.py` | El script que lee las webs y crea `eventos.json` |
 | `eventos.json` | Los eventos guardados (se regenera cada vez) |
 | `eventos.ics` | Los mismos eventos en formato calendario (Google, Apple, Outlook) |
+| `estado_fuentes.json` | Qué webs llevan varias ejecuciones sin dar eventos (lo escribe el robot; vacío = todo bien) |
+| `vigilar_fuentes.py` | Abre una issue en GitHub si una web deja de dar eventos, y la cierra cuando vuelve |
 | `avisar.py` | Elige los eventos de hoy y de mañana y manda los avisos al móvil |
 | `avisos_enviados.txt` | Fecha del último día en que se mandaron los avisos (la escribe el robot; evita repetirlos) |
 | `index.html` | La página que muestra los eventos |
@@ -69,6 +71,13 @@ todas, se conservan los eventos que ya estaban guardados).
   así que dos partidos (o dos conciertos) en la misma fecha cuentan como uno, aunque cada
   web los titule distinto. Los datos se combinan: el título y el enlace son los de
   esmadrid si lo tiene, y la hora de ESPN o Live Nation manda sobre la de esmadrid.
+- **Cambios de día y cancelaciones**: cada evento guarda en `ids` el identificador que le da
+  cada web (el número de partido de ESPN, la página de esmadrid o de Live Nation). Si una web
+  da el mismo evento en otra fecha, la fecha antigua se borra en el momento. Si ESPN o Live
+  Nation lo mueven pero esmadrid aún lo tiene en el día antiguo, manda la fuente oficial. Si un
+  evento deja de salir en todas sus webs (y estas se han leído sin errores), se borra tras
+  3 ejecuciones seguidas sin verlo (unas 9 horas; la cuenta va en `no_visto`), para que un
+  fallo pasajero no borre nada.
 - **Conciertos de varios días**: esmadrid solo da el rango (p. ej. 30 jul – 2 ago). Si
   Live Nation da los días sueltos, el rango se sustituye por esos días (en ese ejemplo, el
   1 de agosto no hay concierto).
@@ -78,8 +87,13 @@ todas, se conservan los eventos que ya estaban guardados).
 - Muchas horas de LaLiga salen como "por confirmar": la Liga las fija pocas semanas antes.
   El robot vuelve a mirar cada 3 horas, así que aparecen poco después de anunciarse.
 - Si una de las webs cambia su diseño o su API, esa fuente podría dejar de dar datos (el
-  registro de Actions muestra cuántos eventos ha sacado de cada una).
-- Si un partido cambia de día, el día antiguo se queda guardado hasta que pasa.
+  registro de Actions muestra cuántos eventos ha sacado de cada una). Si pasa durante unas
+  8 ejecuciones seguidas (un día), el robot **abre una issue** en el repositorio asignada al
+  dueño (le llega por email y en la app de GitHub) y la cierra sola cuando la web vuelve a
+  dar eventos. El umbral es `EJECUCIONES_PARA_AVISAR` en `vigilar_fuentes.py`. Ojo: el
+  repositorio es público, así que la issue la puede ver cualquiera (no lleva datos privados).
+  Si una web no tiene eventos anunciados (p. ej. Live Nation sin conciertos), también avisa:
+  en ese caso basta con cerrar la issue.
 
 ## Actualización automática (GitHub)
 

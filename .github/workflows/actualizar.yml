@@ -27,6 +27,7 @@ permissions:
   contents: write   # para guardar el eventos.json nuevo y la fecha de los avisos
   pages: write      # para publicar la web
   id-token: write
+  issues: write     # para avisar al dueño si una web deja de dar eventos
 
 concurrency:
   group: actualizar
@@ -54,12 +55,24 @@ jobs:
         id: recoger
         run: python recoger_eventos.py
 
+      # Se ejecuta aunque la recogida falle, para guardar la cuenta de fallos de cada web
+      # (estado_fuentes.json); en ese caso los eventos no cambian.
       - name: Guardar eventos.json y eventos.ics si han cambiado
+        if: ${{ !cancelled() }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add eventos.json eventos.ics
+          git add eventos.json eventos.ics estado_fuentes.json
           git diff --staged --quiet || (git commit -m "Actualizar eventos" && git push)
+
+      # Si una web lleva un día sin dar eventos, abre una issue asignada al dueño del
+      # repositorio (y la cierra cuando vuelve a funcionar). Un fallo aquí no para la web.
+      - name: Vigilar las fuentes
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python vigilar_fuentes.py
 
       - name: Preparar la web
         env:
