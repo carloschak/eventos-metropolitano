@@ -35,8 +35,8 @@ API = "https://api.github.com"
 MARCA = "<!-- vigilar_fuentes: {fuente} -->"  # para reconocer la issue de cada fuente
 
 QUE_MIRAR = {
-    "esmadrid.com": "el buscador de la agenda (`ESMADRID_BUSQUEDA`) y los selectores "
-                    "`div.node-event[about]`, `.group-wrapper-fecha-y-horas` y `.field-name-field-categoria`",
+    "esmadrid.com": "el sitemap (`ESMADRID_SITEMAP`, ahora en madridcitytourism.com), si las fichas siguen en "
+                    "`/agenda/…metropolitano` y si traen los datos estructurados y los apartados \"Cuándo\" y \"Horarios\"",
     "espn.com": "la API de calendarios (`ESPN_CALENDARIO`); fuera de temporada puede no haber partidos en casa",
     "livenation.es": "la página del estadio (`LIVENATION_ESTADIO`) y los selectores `li[data-testid=\"aedp-event\"]`; "
                      "si no hay conciertos anunciados es normal que salga vacía",

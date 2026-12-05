@@ -199,6 +199,57 @@
     .filtros button[aria-pressed="true"] { background: var(--texto); color: var(--fondo); }
     .nota { color: var(--secundario); font-size: 13px; margin: 10px 4px 0; }
 
+    /* Barra de filtros + selector Lista / Calendario */
+    .controles { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .controles .filtros { flex-wrap: nowrap; }
+    .vista { flex: none; }
+    /* Móviles estrechos: botones algo más compactos para que todo quepa en una fila */
+    @media (max-width: 380px) {
+      .controles .filtros { gap: 4px; }
+      .controles .filtros button { padding: 7px 10px; }
+      .vista button { width: 32px; }
+    }
+    .vista { display: inline-flex; background: var(--segmento); border-radius: 980px; padding: 2px; }
+    .vista button {
+      display: grid; place-items: center; width: 38px; height: 32px; border: 0; border-radius: 980px;
+      background: none; color: var(--secundario); cursor: pointer;
+    }
+    .vista button[aria-pressed="true"] { background: var(--superficie); color: var(--texto); box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+    .vista svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Calendario mensual */
+    .calendario { background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--radio); padding: 12px 10px 10px; margin-top: 16px; touch-action: pan-y; }
+    .cal-cabecera { display: flex; align-items: center; justify-content: space-between; padding: 0 4px 10px; }
+    .cal-cabecera h3 { margin: 0; font-size: 17px; letter-spacing: -.01em; text-transform: capitalize; }
+    .cal-cabecera h3 small { font-size: 13px; font-weight: 500; color: var(--secundario); text-transform: none; margin-left: 6px; }
+    .cal-cabecera .flechas { display: flex; gap: 6px; }
+    .cal-cabecera button { border: 0; padding: 0; }
+    .cal-cabecera button:disabled { opacity: .3; cursor: default; }
+    .cal-rejilla { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+    .cal-semana { font-size: 11px; font-weight: 600; color: var(--secundario); text-align: center; text-transform: uppercase; padding-bottom: 4px; }
+    .cal-dia {
+      position: relative; aspect-ratio: 1 / 1.05; border: 0; border-radius: 12px; background: none; color: var(--texto);
+      font: inherit; padding: 6px 0 0; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: default;
+    }
+    .cal-dia .num { font-size: 15px; font-weight: 500; line-height: 1; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; }
+    .cal-dia.fuera { visibility: hidden; }
+    .cal-dia.pasado { color: var(--secundario); opacity: .5; }
+    .cal-dia.hoy .num { background: var(--texto); color: var(--fondo); font-weight: 700; }
+    .cal-dia.con-evento { cursor: pointer; background: color-mix(in srgb, var(--nivel) 14%, transparent); }
+    .cal-dia.con-evento .num { color: var(--nivel); font-weight: 700; }
+    .cal-dia.hoy.con-evento .num { background: var(--nivel); color: #fff; }
+    .cal-dia .h { font-size: 10.5px; font-weight: 600; color: var(--nivel); letter-spacing: -.01em; line-height: 1; }
+    .cal-dia .ico { position: absolute; top: 4px; right: 4px; width: 13px; height: 13px; fill: none; stroke: var(--nivel); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .cal-dia.elegido { box-shadow: inset 0 0 0 2px var(--nivel, var(--texto)); }
+    .cal-dia:focus-visible { outline: 2px solid var(--acento); outline-offset: 1px; }
+    @media (min-width: 600px) { .cal-dia { aspect-ratio: auto; height: 66px; } }
+    .cal-leyenda { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; font-size: 12px; margin: 12px 0 2px; }
+    .cal-leyenda .afluencia { font-weight: 500; }
+    .cal-detalle { margin-top: 16px; }
+    .cal-detalle .mes { margin-top: 0; }
+    .cal-tranquilo { background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--radio); padding: 14px; color: var(--secundario); font-size: 14px; display: flex; gap: 10px; align-items: center; }
+    .cal-tranquilo::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--verde); flex: none; }
+
     /* Lista agrupada por meses */
     .mes { font-size: 13px; font-weight: 600; color: var(--secundario); text-transform: uppercase; letter-spacing: .06em; margin: 22px 4px 8px; }
     .grupo { background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--radio); overflow: hidden; }
@@ -327,13 +378,23 @@
   </section>
 
   <section id="eventos">
-    <div class="filtros" id="filtros" role="group" aria-label="Filtrar por tipo">
-      <button data-tipo="todos" aria-pressed="true">Todos</button>
-      <button data-tipo="partido" aria-pressed="false">Partidos</button>
-      <button data-tipo="concierto" aria-pressed="false">Conciertos</button>
+    <div class="controles">
+      <div class="filtros" id="filtros" role="group" aria-label="Filtrar por tipo">
+        <button data-tipo="todos" aria-pressed="true">Todos</button>
+        <button data-tipo="partido" aria-pressed="false">Partidos</button>
+        <button data-tipo="concierto" aria-pressed="false">Conciertos</button>
+      </div>
+      <div class="vista" id="vista" role="group" aria-label="Cambiar de vista">
+        <button data-vista="lista" aria-pressed="true" title="Ver en lista" aria-label="Ver en lista"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.5h11M8.5 12h11M8.5 17.5h11M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01"/></svg></button>
+        <button data-vista="calendario" aria-pressed="false" title="Ver en calendario" aria-label="Ver en calendario"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button>
+      </div>
     </div>
-    <p class="nota">Toca un evento para añadirlo a tu calendario.</p>
+    <p class="nota" id="nota-vista">Toca un evento para añadirlo a tu calendario.</p>
     <div id="lista"><p class="vacio">Cargando eventos…</p></div>
+    <div id="calendario" hidden>
+      <div class="calendario" id="cal-mes"></div>
+      <div class="cal-detalle" id="cal-detalle" aria-live="polite"></div>
+    </div>
   </section>
 
   <section class="suscribir" id="suscribir">
@@ -602,6 +663,155 @@
     document.querySelectorAll("#filtros button").forEach(b =>
       b.setAttribute("aria-pressed", String(b === boton)));
     pintar();
+    pintarCalendario();
+  });
+
+  /* ------------------------------------------------------------------
+     Vista de calendario mensual
+     ------------------------------------------------------------------ */
+  const ICONO_TIPO = {
+    partido: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5l4 3-1.5 4.5h-5L8 10.5z"/>',
+    concierto: '<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',
+    otro: '<path d="M12 4l2.4 5 5.6.8-4 3.9 1 5.5-5-2.7-5 2.7 1-5.5-4-3.9 5.6-.8z"/>',
+  };
+  const iso = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  const hoyIso = iso(new Date());
+  let vista = localStorage.getItem("vista") === "calendario" ? "calendario" : "lista";
+  let mesVisto = null;      // primer día del mes que se ve
+  let diaElegido = null;    // "AAAA-MM-DD"
+
+  // Eventos de cada día (los de varios días cuentan en todos sus días)
+  function eventosPorDia() {
+    const mapa = {};
+    eventos.filter(e => filtro === "todos" || e.tipo === filtro).forEach(e => {
+      const d = aFecha(e.fecha), fin = aFecha(e.fecha_fin || e.fecha);
+      for (; d <= fin; d.setDate(d.getDate() + 1)) (mapa[iso(d)] ||= []).push(e);
+    });
+    return mapa;
+  }
+  const nivelDe = (lista) => Math.max(...lista.map(e => (e.afluencia || {}).nivel || 1));
+
+  function limitesMeses() {
+    const ahora = new Date(), ini = new Date(ahora.getFullYear(), ahora.getMonth(), 1);
+    const ultimo = eventos.length ? aFecha(eventos.map(e => e.fecha_fin || e.fecha).sort().pop()) : ahora;
+    return [ini, new Date(ultimo.getFullYear(), ultimo.getMonth(), 1)];
+  }
+
+  function moverMes(delta) {
+    const [min, max] = limitesMeses();
+    const nuevo = new Date(mesVisto.getFullYear(), mesVisto.getMonth() + delta, 1);
+    if (nuevo < min || nuevo > max) return;
+    mesVisto = nuevo;
+    // Al cambiar de mes se elige su primer día con evento (o ninguno)
+    const mapa = eventosPorDia();
+    diaElegido = Object.keys(mapa).sort().find(d => d >= hoyIso && aFecha(d).getMonth() === nuevo.getMonth()
+      && aFecha(d).getFullYear() === nuevo.getFullYear()) || null;
+    pintarCalendario();
+  }
+
+  function pintarCalendario() {
+    if (vista !== "calendario" || !eventos.length) return;
+    const mapa = eventosPorDia();
+    if (!mesVisto) {
+      const primero = Object.keys(mapa).sort().find(d => d >= hoyIso) || hoyIso;
+      diaElegido = mapa[hoyIso] ? hoyIso : primero;
+      const f = aFecha(diaElegido);
+      mesVisto = new Date(f.getFullYear(), f.getMonth(), 1);
+    }
+    const [min, max] = limitesMeses();
+    const caja = document.getElementById("cal-mes");
+    const a = mesVisto.getFullYear(), m = mesVisto.getMonth();
+
+    // Cabecera: mes, cuántos eventos tiene y flechas
+    const enEsteMes = new Set(Object.entries(mapa).filter(([d]) => d.startsWith(iso(mesVisto).slice(0, 8)))
+      .flatMap(([, l]) => l));
+    const cab = el("div", "cal-cabecera");
+    const titulo = el("h3", null, mesVisto.toLocaleDateString("es-ES", { month: "long", year: "numeric" }).replace(" de ", " "));
+    titulo.append(el("small", null, enEsteMes.size ? `${enEsteMes.size} evento${enEsteMes.size > 1 ? "s" : ""}` : "sin eventos"));
+    const flechas = el("div", "flechas");
+    [["Mes anterior", -1, "M14.5 6l-6 6 6 6"], ["Mes siguiente", 1, "M9.5 6l6 6-6 6"]].forEach(([txt, delta, path]) => {
+      const b = el("button", "icono");
+      b.type = "button"; b.title = txt; b.setAttribute("aria-label", txt);
+      b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
+      const destino = new Date(a, m + delta, 1);
+      b.disabled = destino < min || destino > max;
+      b.addEventListener("click", () => moverMes(delta));
+      flechas.append(b);
+    });
+    cab.append(titulo, flechas);
+
+    // Rejilla: semanas de lunes a domingo
+    const rejilla = el("div", "cal-rejilla");
+    ["L", "M", "X", "J", "V", "S", "D"].forEach(d => rejilla.append(el("div", "cal-semana", d)));
+    const huecos = (new Date(a, m, 1).getDay() + 6) % 7;
+    for (let i = 0; i < huecos; i++) rejilla.append(el("div", "cal-dia fuera"));
+    const diasMes = new Date(a, m + 1, 0).getDate();
+    for (let n = 1; n <= diasMes; n++) {
+      const dIso = iso(new Date(a, m, n)), lista = mapa[dIso];
+      const celda = el(lista ? "button" : "div", "cal-dia");
+      celda.append(el("span", "num", n));
+      if (dIso < hoyIso) celda.classList.add("pasado");
+      if (dIso === hoyIso) celda.classList.add("hoy");
+      if (lista) {
+        const nivel = nivelDe(lista);
+        celda.type = "button";
+        celda.classList.add("con-evento", "n" + nivel);
+        const e = lista[0];
+        celda.insertAdjacentHTML("beforeend", `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICONO_TIPO[e.tipo] || ICONO_TIPO.otro}</svg>`);
+        celda.append(el("span", "h", e.hora && !e.fecha_fin ? e.hora : (e.fecha_fin ? "todo el día" : "")));
+        celda.setAttribute("aria-label", corta(dIso, { weekday: "long", day: "numeric", month: "long" }) + ": "
+          + lista.map(x => partirTitulo(x.titulo).principal).join(", "));
+        if (dIso === diaElegido) { celda.classList.add("elegido"); celda.setAttribute("aria-pressed", "true"); }
+        celda.addEventListener("click", () => { diaElegido = dIso; pintarCalendario(); });
+      }
+      rejilla.append(celda);
+    }
+
+    // Leyenda de colores
+    const leyenda = el("div", "cal-leyenda");
+    [[1, "Afluencia normal"], [2, "Mucha gente"], [3, "Lleno total"]].forEach(([n, t]) => leyenda.append(el("span", "afluencia n" + n, t)));
+    caja.replaceChildren(cab, rejilla, leyenda);
+
+    // Debajo: el detalle del día elegido, con la misma ficha que la lista
+    const detalle = document.getElementById("cal-detalle");
+    if (diaElegido && mapa[diaElegido]) {
+      let t = corta(diaElegido, { weekday: "long", day: "numeric", month: "long" });
+      const grupo = el("div", "grupo");
+      mapa[diaElegido].forEach(e => grupo.append(fila(e)));
+      detalle.replaceChildren(el("h3", "mes", t), grupo);
+    } else {
+      detalle.replaceChildren(el("div", "cal-tranquilo", enEsteMes.size
+        ? "Toca un día marcado para ver el evento."
+        : "Este mes no hay eventos anunciados en el estadio."));
+    }
+  }
+
+  // Deslizar el dedo a izquierda / derecha cambia de mes
+  let toqueX = null;
+  const cajaCal = document.getElementById("cal-mes");
+  cajaCal.addEventListener("touchstart", ev => { toqueX = ev.touches[0].clientX; }, { passive: true });
+  cajaCal.addEventListener("touchend", ev => {
+    if (toqueX === null) return;
+    const dx = ev.changedTouches[0].clientX - toqueX;
+    toqueX = null;
+    if (Math.abs(dx) > 50) moverMes(dx < 0 ? 1 : -1);
+  });
+
+  function aplicarVista() {
+    document.querySelectorAll("#vista button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.vista === vista)));
+    document.getElementById("lista").hidden = vista !== "lista";
+    document.getElementById("calendario").hidden = vista !== "calendario";
+    document.getElementById("nota-vista").textContent = vista === "lista"
+      ? "Toca un evento para añadirlo a tu calendario."
+      : "Toca un día marcado para ver el evento y añadirlo a tu calendario.";
+    pintarCalendario();
+  }
+  document.getElementById("vista").addEventListener("click", ev => {
+    const b = ev.target.closest("button");
+    if (!b) return;
+    vista = b.dataset.vista;
+    localStorage.setItem("vista", vista);
+    aplicarVista();
   });
 
   // config.json (lo crea el robot) trae la dirección del servidor de avisos y la clave pública VAPID.
@@ -820,6 +1030,7 @@
       document.getElementById("estado").textContent = estado;
       pintarDestacado();
       pintar();
+      aplicarVista();
     })
     .catch(() => {
       document.getElementById("lista").replaceChildren(el("p", "vacio",

@@ -3,7 +3,8 @@ Recoge los próximos eventos del Estadio Riyadh Air Metropolitano (Madrid)
 y los guarda en eventos.json, sin duplicados.
 
 Fuentes:
-  - esmadrid.com (web oficial de turismo de Madrid): partidos, conciertos y otros eventos.
+  - esmadrid.com, ahora madridcitytourism.com (web oficial de turismo de Madrid):
+    partidos, conciertos y otros eventos.
   - ESPN (su API pública de calendarios): partidos del Atlético en casa, con la hora
     oficial en cuanto se confirma.
   - livenation.es (promotora de los conciertos del estadio): conciertos, con cada día
@@ -35,9 +36,10 @@ CARPETA = Path(__file__).parent
 ARCHIVO_SALIDA = CARPETA / "eventos.json"
 ARCHIVO_CALENDARIO = CARPETA / "eventos.ics"
 
-ESMADRID = "https://www.esmadrid.com"
-ESMADRID_BUSQUEDA = ESMADRID + "/agenda/busqueda?text=metropolitano&page={pagina}"
-MAX_PAGINAS = 10  # límite de seguridad para no recorrer páginas sin fin
+# esmadrid.com redirige desde diciembre de 2026 a madridcitytourism.com. Su buscador ya
+# no funciona sin navegador, así que se usa el sitemap (la lista de páginas para Google).
+ESMADRID = "https://www.madridcitytourism.com"
+ESMADRID_SITEMAP = ESMADRID + "/sitemap.xml"
 
 # ESPN: calendario del Atlético (equipo 1068) en cada competición
 ESPN_CALENDARIO = "https://site.api.espn.com/apis/site/v2/sports/soccer/{liga}/teams/1068/schedule?fixture=true"
@@ -128,83 +130,143 @@ def tipo_desde_texto(texto):
 # Fuente 1: esmadrid.com
 # ---------------------------------------------------------------------------
 
-def enlaces_busqueda_esmadrid():
-    """Recorre las páginas del buscador y devuelve los enlaces a cada evento."""
-    enlaces = []
-    for pagina in range(MAX_PAGINAS):
-        sopa = BeautifulSoup(descargar(ESMADRID_BUSQUEDA.format(pagina=pagina)), "html.parser")
-        nuevos = [
-            ESMADRID + div["about"]
-            for div in sopa.select("div.node-event[about]")
-            if ESMADRID + div["about"] not in enlaces
-        ]
-        if not nuevos:
-            break  # no hay más resultados
-        enlaces.extend(nuevos)
-    return enlaces
+def enlaces_esmadrid():
+    """Fichas de eventos del sitemap cuya dirección menciona el Metropolitano
+    (p. ej. /agenda/karol-g-estadio-riyadh-air-metropolitano). El sitemap también trae
+    eventos ya pasados: se descartan después, al leer su fecha."""
+    sitemap = descargar(ESMADRID_SITEMAP)
+    enlaces = re.findall(r"<loc>\s*(" + re.escape(ESMADRID) + r"/agenda/[^<\s]+)\s*</loc>", sitemap)
+    return list(dict.fromkeys(u for u in enlaces if LUGAR_CLAVE in u.lower()))
+
+
+def datos_next(html):
+    """La web está hecha con Next.js, que mete los datos de la página en trozos
+    self.__next_f.push([1, "..."]). Devuelve todos esos trozos unidos como texto."""
+    trozos = re.findall(r'self\.__next_f\.push\(\[1,"((?:[^"\\]|\\.)*)"\]\)', html)
+    texto = []
+    for t in trozos:
+        try:
+            texto.append(json.loads('"' + t + '"'))
+        except json.JSONDecodeError:
+            continue
+    return "".join(texto)
+
+
+def subcategorias_esmadrid(html, url):
+    """Subcategorías del evento ("deporte", "musica"…), que vienen en los datos de Next.js
+    justo después del nombre de la página del evento."""
+    slug = url.rstrip("/").rsplit("/", 1)[-1]
+    m = re.search(r'"slug":"' + re.escape(slug) + r'","subcategories":\[(.*?)\],"', datos_next(html))
+    return re.findall(r'"slug":"([^"]+)"', m.group(1)) if m else []
+
+
+MESES = {m: i for i, m in enumerate(["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
+                                     "septiembre", "octubre", "noviembre", "diciembre"], 1)}
+
+
+def dias_cuando(texto, referencia):
+    """Lee los días del apartado "Cuándo" de esmadrid, que es más fiable que sus datos
+    estructurados (p. ej. Karol G: "24, 25, 26 y 27 de junio de 2027" frente a 23–26).
+      "Domingo 6 de diciembre"                    -> [6 dic]
+      "30 y 31 de julio y 2 de agosto de 2027"    -> [30 jul, 31 jul, 2 ago]
+    'referencia' es la fecha de inicio de los datos estructurados: da el año si el texto
+    no lo dice y sirve para comprobar que el resultado tiene sentido.
+    Devuelve una lista de fechas, o [] si el texto no se entiende (p. ej. "del 3 al 7 de
+    marzo", que es un rango): entonces se usan los datos estructurados."""
+    t = normalizar(texto)
+    if re.search(r"\b(al|hasta|desde|todos|cada)\b", t):
+        return []
+    anio = re.search(r"\b(20\d\d)\b", t)
+    anio = int(anio.group(1)) if anio else referencia.year
+    fechas, pendientes = [], []
+    for palabra in re.findall(r"[a-z]+|\d+", re.sub(r"\b20\d\d\b", " ", t)):
+        if palabra.isdigit():
+            pendientes.append(int(palabra))
+        elif palabra in MESES:
+            for d in pendientes:
+                # Sin año escrito: un mes anterior al de referencia es del año siguiente (dic -> ene)
+                a = anio + (1 if not re.search(r"20\d\d", t) and MESES[palabra] < referencia.month else 0)
+                try:
+                    fechas.append(date(a, MESES[palabra], d))
+                except ValueError:
+                    return []
+            pendientes = []
+    if pendientes or not fechas or fechas != sorted(fechas):
+        return []
+    if abs((fechas[0] - referencia).days) > 3:  # no cuadra con los datos estructurados
+        return []
+    return fechas
 
 
 def leer_evento_esmadrid(url):
-    """Abre la página de un evento de esmadrid y extrae sus datos."""
-    sopa = BeautifulSoup(descargar(url), "html.parser")
+    """Abre la página de un evento de esmadrid y extrae sus datos. Devuelve una lista
+    de eventos (uno por día si el evento tiene varios días sueltos)."""
+    html = descargar(url)
+    sopa = BeautifulSoup(html, "html.parser")
     datos = eventos_jsonld(sopa)
     if not datos:
-        return None
+        return []
     ev = datos[0]
 
     lugar = (ev.get("location") or {}).get("name", "")
     if LUGAR_CLAVE not in normalizar(lugar):
-        return None  # no es en el Metropolitano
+        return []  # no es en el Metropolitano
 
-    # Hora: está en el apartado "Horarios", p. ej. "21:00 h" o "Por confirmar"
-    horarios = sopa.select_one(".group-wrapper-fecha-y-horas")
+    # Hora: va justo después del apartado "Horarios", p. ej. "21:00 h" o "Por confirmar"
+    lineas = [l.strip() for l in sopa.get_text("\n").split("\n") if l.strip()]
     hora = None
-    if horarios:
-        m = re.search(r"(\d{1,2}):(\d{2})", horarios.get_text(" "))
+    if "Horarios" in lineas:
+        i = lineas.index("Horarios")
+        m = re.search(r"(\d{1,2}):(\d{2})", " ".join(lineas[i + 1:i + 3]))
         if m:
             hora = f"{int(m.group(1)):02d}:{m.group(2)}"
 
-    # Tipo: está en el apartado "Tipo", p. ej. "Deporte, Fútbol" o "Música, Pop-rock"
-    categoria = sopa.select_one(".field-name-field-categoria")
-    tipo = tipo_desde_texto(categoria.get_text() if categoria else ev.get("name", ""))
+    # Tipo: según sus subcategorías ("deporte" -> partido, "musica" -> concierto)
+    tipo = tipo_desde_texto(" ".join(subcategorias_esmadrid(html, url)) or ev.get("name", ""))
+
+    # Título: el de la página si solo añade la competición, p. ej.
+    # "Atlético de Madrid - Real Betis (LALIGA EA SPORTS)"
+    titulo = ev.get("name", "").strip()
+    og = sopa.find("meta", property="og:title")
+    if og and re.fullmatch(re.escape(titulo) + r"\s*\(.+\)", og.get("content", "").strip()):
+        titulo = og["content"].strip()
 
     inicio = (ev.get("startDate") or "")[:10]  # nos quedamos con AAAA-MM-DD
     fin = (ev.get("endDate") or "")[:10] or inicio
     if not inicio:
-        return None
+        return []
 
-    return {
-        "fecha": inicio,
-        "fecha_fin": fin if fin != inicio else None,
-        "hora": hora,  # None = hora por confirmar
-        "tipo": tipo,
-        "titulo": ev.get("name", "").strip(),
-        "lugar": lugar,
-        "url": url,
-        "fuente": "esmadrid.com",
-        "ids": ["esmadrid:" + url],
-    }
+    base = {"fecha": inicio, "fecha_fin": fin if fin != inicio else None,
+            "hora": hora,  # None = hora por confirmar
+            "tipo": tipo, "titulo": titulo, "lugar": lugar, "url": url,
+            "fuente": "esmadrid.com", "ids": ["esmadrid:" + url]}
+
+    # Días según el texto "Cuándo" (si se entiende); si no, el rango de los datos estructurados
+    dias = []
+    if "Cuándo" in lineas:
+        i = lineas.index("Cuándo")
+        dias = dias_cuando(lineas[i + 1] if i + 1 < len(lineas) else "", date.fromisoformat(inicio))
+    if not dias:
+        return [base]
+    return [{**base, "fecha": d.isoformat(), "fecha_fin": None} for d in dias]
 
 
 def recoger_esmadrid():
     """Devuelve (eventos, completa). 'completa' es False si alguna página no se pudo leer."""
-    print("esmadrid.com: buscando eventos…")
+    print("esmadrid.com (madridcitytourism.com): buscando eventos…")
     try:
-        enlaces = enlaces_busqueda_esmadrid()
+        enlaces = enlaces_esmadrid()
     except requests.RequestException as e:
-        print(f"  Aviso: no se pudo usar el buscador de esmadrid ({e}).")
+        print(f"  Aviso: no se pudo leer el sitemap de esmadrid ({e}).")
         return [], False
-    print(f"  {len(enlaces)} resultados en el buscador; revisando cada uno…")
+    print(f"  {len(enlaces)} fichas con 'metropolitano' en el sitemap; revisando cada una…")
     eventos, completa = [], True
     for url in enlaces:
         try:
-            ev = leer_evento_esmadrid(url)
+            eventos += leer_evento_esmadrid(url)
         except requests.RequestException as e:
             print(f"  Aviso: no se pudo leer {url} ({e})")
             completa = False
-            continue
-        if ev:
-            eventos.append(ev)
     print(f"  {len(eventos)} eventos en el Metropolitano.")
     return eventos, completa
 
@@ -352,6 +414,11 @@ def combinar(listas):
                     continue
                 if existente.get(campo) is None and valor is not None:
                     existente[campo] = valor
+            # Si el título no dice la competición y el de la otra web sí, se le añade:
+            # "Atlético de Madrid - Valencia CF" + "(LaLiga)"
+            comp = re.search(r"\s(\([^()]+\))$", ev.get("titulo") or "")
+            if comp and not re.search(r"\)$", existente.get("titulo") or ""):
+                existente["titulo"] = f"{existente['titulo']} {comp.group(1)}"
             hora_oficial = _fuentes(ev) & FUENTES_HORA_OFICIAL
             if ev.get("hora") and hora_oficial and not (_fuentes(existente) & FUENTES_HORA_OFICIAL):
                 existente["hora"] = ev["hora"]
