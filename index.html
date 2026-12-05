@@ -221,8 +221,14 @@
     .calendario { background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--radio); padding: 12px 10px 10px; margin-top: 16px; touch-action: pan-y; }
     .cal-cabecera { display: flex; align-items: center; justify-content: space-between; padding: 0 4px 10px; }
     .cal-cabecera h3 { margin: 0; font-size: 17px; letter-spacing: -.01em; text-transform: capitalize; }
-    .cal-cabecera h3 small { font-size: 13px; font-weight: 500; color: var(--secundario); text-transform: none; margin-left: 6px; }
-    .cal-cabecera .flechas { display: flex; gap: 6px; }
+    .cal-cabecera h3 small { font-size: 13px; font-weight: 500; color: var(--secundario); text-transform: none; margin-left: 6px; white-space: nowrap; }
+    @media (max-width: 420px) { .cal-cabecera h3 small { display: block; margin: 2px 0 0; } }
+    .cal-cabecera .flechas { display: flex; gap: 6px; align-items: center; }
+    .cal-cabecera .ir-hoy {
+      height: 36px; padding: 0 14px; border-radius: 980px; background: var(--segmento); color: var(--texto);
+      font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: opacity .2s;
+    }
+    .cal-cabecera .ir-hoy:hover { opacity: .75; }
     .cal-cabecera button { border: 0; padding: 0; }
     .cal-cabecera button:disabled { opacity: .3; cursor: default; }
     .cal-rejilla { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
@@ -701,6 +707,16 @@
     const [min, max] = limitesMeses();
     const nuevo = new Date(mesVisto.getFullYear(), mesVisto.getMonth() + delta, 1);
     if (nuevo < min || nuevo > max) return;
+    irAMes(nuevo);
+  }
+
+  // Botón "Hoy": vuelve al mes actual
+  function irAHoy() {
+    const ahora = new Date();
+    irAMes(new Date(ahora.getFullYear(), ahora.getMonth(), 1));
+  }
+
+  function irAMes(nuevo) {
     mesVisto = nuevo;
     // Al cambiar de mes se elige su primer día con evento (o ninguno)
     const mapa = eventosPorDia();
@@ -729,6 +745,13 @@
     const titulo = el("h3", null, mesVisto.toLocaleDateString("es-ES", { month: "long", year: "numeric" }).replace(" de ", " "));
     titulo.append(el("small", null, enEsteMes.size ? `${enEsteMes.size} evento${enEsteMes.size > 1 ? "s" : ""}` : "sin eventos"));
     const flechas = el("div", "flechas");
+    const ahora = new Date();
+    if (a !== ahora.getFullYear() || m !== ahora.getMonth()) {
+      const hoy = el("button", "ir-hoy", "Hoy");
+      hoy.type = "button"; hoy.title = "Volver al mes actual";
+      hoy.addEventListener("click", irAHoy);
+      flechas.append(hoy);
+    }
     [["Mes anterior", -1, "M14.5 6l-6 6 6 6"], ["Mes siguiente", 1, "M9.5 6l6 6-6 6"]].forEach(([txt, delta, path]) => {
       const b = el("button", "icono");
       b.type = "button"; b.title = txt; b.setAttribute("aria-label", txt);
