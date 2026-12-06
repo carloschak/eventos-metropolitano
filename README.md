@@ -266,6 +266,11 @@ suscripciones guardadas: panel de Cloudflare → Storage & Databases → KV → 
 notificaciones, o borrar la app (en esos dos casos la suscripción se borra sola en el siguiente
 envío, cuando el servicio de push responde 404/410).
 
+Si el servidor de suscripciones no contesta en 15 segundos, la web lo da por fallido y lo dice:
+- al **activar**, quita también la suscripción del móvil, para no enseñar "Avisos activados" si el
+  servidor no la tiene; si la app se cerró antes de terminar, la reenvía la próxima vez que se abre;
+- al **desactivar**, la quita del móvil igualmente, y la del servidor se borra en el siguiente envío.
+
 ## Contador de visitas
 
 La web usa [GoatCounter](https://www.goatcounter.com), gratuito y sin cookies (no hace falta banner de consentimiento).
