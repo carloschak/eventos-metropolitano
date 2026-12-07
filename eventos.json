@@ -1,29 +1,6 @@
 {
-  "actualizado": "2026-12-05",
+  "actualizado": "2026-12-07",
   "eventos": [
-    {
-      "fecha": "2026-12-06",
-      "fecha_fin": null,
-      "hora": "21:00",
-      "tipo": "partido",
-      "titulo": "Atlético de Madrid - Real Betis (LALIGA EA SPORTS)",
-      "lugar": "Estadio Riyadh Air Metropolitano",
-      "url": "https://www.madridcitytourism.com/agenda/atletico-madrid-real-betis-laliga-ea-sports-estadio-metropolitano",
-      "fuente": "esmadrid.com + espn.com",
-      "ids": [
-        "esmadrid:https://www.madridcitytourism.com/agenda/atletico-madrid-real-betis-laliga-ea-sports-estadio-metropolitano",
-        "espn:401882784"
-      ],
-      "afluencia": {
-        "nivel": 2,
-        "texto": "Mucha gente",
-        "motivo": "Rival con mucha afición"
-      },
-      "zona_complicada": {
-        "desde": "18:30",
-        "hasta": "23:45"
-      }
-    },
     {
       "fecha": "2026-12-13",
       "fecha_fin": null,
