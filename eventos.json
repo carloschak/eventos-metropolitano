@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-07",
+  "actualizado": "2026-12-09",
   "eventos": [
     {
       "fecha": "2026-12-13",
@@ -375,6 +375,28 @@
       "zona_complicada": {
         "desde": "16:00",
         "hasta": "00:00"
+      }
+    },
+    {
+      "fecha": "2027-07-03",
+      "fecha_fin": null,
+      "hora": "20:30",
+      "tipo": "concierto",
+      "titulo": "Hombres G",
+      "lugar": "Estadio Riyadh Air Metropolitano",
+      "url": "https://www.livenation.es/event/hombres-g-acojonante-madrid-tickets-edp1719369",
+      "fuente": "livenation.es",
+      "ids": [
+        "livenation:https://www.livenation.es/event/hombres-g-acojonante-madrid-tickets-edp1719369"
+      ],
+      "afluencia": {
+        "nivel": 3,
+        "texto": "Lleno total",
+        "motivo": "Concierto: estadio lleno y colas desde la tarde"
+      },
+      "zona_complicada": {
+        "desde": "16:30",
+        "hasta": "00:30"
       }
     },
     {
