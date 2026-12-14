@@ -28,7 +28,7 @@ UID:616cb6c714238ca13c3cdc605919c612@eventos-metropolitano
 DTSTAMP:20261214T000000Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
-SUMMARY:Atlético de Madrid - R. Racing Club (LALIGA EA SPORTS)
+SUMMARY:Atlético de Madrid - R. Racing Club (LaLiga)
 LOCATION:Estadio Riyadh Air Metropolitano
 DESCRIPTION:Hora por confirmar\nAfluencia estimada: Afluencia normal (Part
  ido de liga habitual). Franja complicada: cuando se confirme la hora.
@@ -36,13 +36,13 @@ CATEGORIES:Partido
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Mañana en el Metropolitano: Atlético de Madrid - R. Racing C
- lub (LALIGA EA SPORTS)
+ lub (LaLiga)
 TRIGGER:-PT840M
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Hoy en el Metropolitano: Atlético de Madrid - R. Racing Club 
- (LALIGA EA SPORTS)
+ (LaLiga)
 TRIGGER:PT600M
 END:VALARM
 END:VEVENT
