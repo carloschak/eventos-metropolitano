@@ -1,29 +1,6 @@
 {
-  "actualizado": "2026-12-09",
+  "actualizado": "2026-12-14",
   "eventos": [
-    {
-      "fecha": "2026-12-13",
-      "fecha_fin": null,
-      "hora": "14:00",
-      "tipo": "partido",
-      "titulo": "Atlético de Madrid - Valencia CF (LaLiga)",
-      "lugar": "Estadio Riyadh Air Metropolitano",
-      "url": "https://www.madridcitytourism.com/agenda/atletico-madrid-valencia-cf-laliga-ea-sports-estadio-riyadh-air-metropolitano",
-      "fuente": "esmadrid.com + espn.com",
-      "ids": [
-        "esmadrid:https://www.madridcitytourism.com/agenda/atletico-madrid-valencia-cf-laliga-ea-sports-estadio-riyadh-air-metropolitano",
-        "espn:401882776"
-      ],
-      "afluencia": {
-        "nivel": 2,
-        "texto": "Mucha gente",
-        "motivo": "Rival con mucha afición"
-      },
-      "zona_complicada": {
-        "desde": "11:30",
-        "hasta": "16:45"
-      }
-    },
     {
       "fecha": "2027-01-10",
       "fecha_fin": null,
