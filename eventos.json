@@ -1,25 +1,28 @@
 {
-  "actualizado": "2026-12-14",
+  "actualizado": "2026-12-16",
   "eventos": [
     {
-      "fecha": "2027-01-10",
+      "fecha": "2027-01-09",
       "fecha_fin": null,
-      "hora": null,
+      "hora": "14:00",
       "tipo": "partido",
-      "titulo": "Atlético de Madrid - R. Racing Club (LaLiga)",
+      "titulo": "Atlético de Madrid - Racing Santander (LaLiga)",
       "lugar": "Estadio Riyadh Air Metropolitano",
-      "url": "https://www.madridcitytourism.com/agenda/atletico-madrid-r-racing-club-laliga-ea-sports-estadio-riyadh-air-metropolitano",
-      "fuente": "esmadrid.com + espn.com",
+      "url": "https://www.espn.com/soccer/match/_/gameId/401882744/racing-santander-atletico-madrid",
+      "fuente": "espn.com",
       "ids": [
-        "esmadrid:https://www.madridcitytourism.com/agenda/atletico-madrid-r-racing-club-laliga-ea-sports-estadio-riyadh-air-metropolitano",
-        "espn:401882744"
+        "espn:401882744",
+        "esmadrid:https://www.madridcitytourism.com/agenda/atletico-madrid-r-racing-club-laliga-ea-sports-estadio-riyadh-air-metropolitano"
       ],
       "afluencia": {
         "nivel": 1,
         "texto": "Afluencia normal",
         "motivo": "Partido de liga habitual"
       },
-      "zona_complicada": null
+      "zona_complicada": {
+        "desde": "11:30",
+        "hasta": "16:45"
+      }
     },
     {
       "fecha": "2027-01-17",
